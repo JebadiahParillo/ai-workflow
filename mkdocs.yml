@@ -1,0 +1,50 @@
+# Docs site config. Content is the repo's own markdown; see scripts/build-docs.
+site_name: ai-workflow
+site_description: Taking work from idea to shipped with Claude Code
+site_url: https://jebadiahparillo.github.io/ai-workflow/
+repo_url: https://github.com/JebadiahParillo/ai-workflow
+edit_uri: edit/main/
+docs_dir: .site-src
+site_dir: _site
+
+theme:
+  name: material
+  font:
+    text: Inter
+    code: JetBrains Mono
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: white
+      accent: indigo
+      toggle: {icon: material/weather-night, name: Dark mode}
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: black
+      accent: indigo
+      toggle: {icon: material/weather-sunny, name: Light mode}
+  features:
+    - navigation.tabs
+    - navigation.indexes
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - toc.follow
+
+extra_css: [extra.css]
+
+markdown_extensions:
+  - admonition
+  - tables
+  - toc: {permalink: true}
+  - pymdownx.highlight
+  - pymdownx.superfences
+  - pymdownx.details
+  - attr_list
+  - mdx_truly_sane_lists: {nested_indent: 3}
+
+validation:
+  links: {absolute_links: relative_to_docs, anchors: warn}
