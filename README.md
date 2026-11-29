@@ -6,6 +6,8 @@ hardware is involved. Built on Basecamp's [Shape Up](https://basecamp.com/shapeu
 and [Matt Pocock's skills](https://github.com/mattpocock/skills), which
 install with it.
 
+Read these docs as a website: <https://jebadiahparillo.github.io/ai-workflow/>
+
 ## Install (once)
 
 In Claude Code (the desktop app's Code tab, or the CLI):

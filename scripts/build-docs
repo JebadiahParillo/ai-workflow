@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+# Build the docs site into _site/. CI runs this on every push to main.
+# The markdown stays where it is; this copies the readable pages into
+# .site-src/ (skill folders' SKILL.md becomes each folder's index) and
+# runs Zensical (the MkDocs Material successor; reads mkdocs.yml).
+# Local preview: pip install -r site/requirements.txt; scripts/build-docs serve
+set -euo pipefail
+cd "$(dirname "$0")/.."
+rm -rf .site-src && mkdir .site-src
+cp README.md CHANGELOG.md .site-src/
+cp -r docs .site-src/docs
+# Skills: pages only, not templates or scripts.
+find skills -name '*.md' -not -path '*/templates/*' | while read -r f; do
+  mkdir -p ".site-src/$(dirname "$f")"; cp "$f" ".site-src/$f"
+done
+find .site-src/skills -name SKILL.md -execdir mv SKILL.md README.md \;
+find .site-src -name '*.md' -exec sed -i 's#SKILL\.md\([)#]\)#README.md\1#g' {} +
+# Skill frontmatter is for Claude, not readers, and isn't always strict YAML.
+find .site-src/skills -name README.md | while read -r f; do
+  awk 'NR==1 && $0=="---" {fm=1; next} fm && $0=="---" {fm=0; next} !fm' "$f" > "$f.tmp" && mv "$f.tmp" "$f"
+done
+cp site/extra.css .site-src/
+if [ "${1:-}" = serve ]; then exec ${DOCS_BUILDER:-zensical} serve; fi
+${DOCS_BUILDER:-zensical} build
