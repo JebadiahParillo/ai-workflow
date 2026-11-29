@@ -34,4 +34,5 @@ dated section here each month.
 | ------ | ------ |
 | Matt Pocock's skills as a cross-marketplace plugin dependency (`dependencies`, `allowCrossMarketplaceDependenciesOn`) | [Plugin dependencies](https://code.claude.com/docs/en/plugins/dependencies) |
 | Bundling Matt Pocock's skills is allowed with credit | [mattpocock/skills LICENSE](https://github.com/mattpocock/skills/blob/main/LICENSE) (MIT) and its `.claude-plugin/marketplace.json` (marketplace `mattpocock`, plugin `mattpocock-skills`) |
+| Cloud sessions don't load plugins from your machine or from the repo's `.claude/settings.json` (`extraKnownMarketplaces` needs the trust dialog) | [Plugin loading](https://code.claude.com/docs/en/plugins/loading), [Install plugins](https://code.claude.com/docs/en/discover-plugins) |
 | Short descriptions; `disable-model-invocation` keeps a skill's description out of context; supporting files load on demand | [Skills reference](https://code.claude.com/docs/en/skills) |

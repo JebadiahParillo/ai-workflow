@@ -6,7 +6,7 @@ Set these up once. Each line says where it fits; skip what you don't need.
 
 | Feature | What to do | Why |
 | ------- | ---------- | --- |
-| **Claude project** with threads | Make one project per repo (or product). Add the repo. Ask for each feature or bug in the project chat; it gets its own thread. | Each piece of work keeps its own context, so sessions stay small and you can run several at once. |
+| **Claude project** with threads | One project per repo (or product). Describe each feature or bug in the project chat; it gets its own thread. Steps: [projects.md](projects.md). | Each piece of work keeps its own context, so sessions stay small and you can run several at once. |
 | **Project instructions** | One paragraph: the repo, the tracker, "use `/start` for new work", and anything you'd otherwise repeat. | Every thread starts knowing it, without a long prompt. |
 | **Project memory** | Let Claude save decisions and preferences ("small feature = bug-sized", "no test rig yet"). Review it now and then. | Later threads don't re-ask. Keep repo facts in CLAUDE.md instead. |
 | **Plugin** | Install `ai-workflow` (see README). Matt Pocock's skills come with it. | One install gives every repo the same skills, and updates arrive with the marketplace. |

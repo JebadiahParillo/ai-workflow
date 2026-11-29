@@ -1,5 +1,12 @@
 # Changelog
 
+## v3.1.0 (2026-11-29)
+
+- New page, [Using a Claude project](docs/projects.md): why skills don't run
+  in the project chat, setup (repo, skills where threads run, instructions,
+  memory), how to start work from the chat, and how threads map to tracks.
+- `/setup-repo` points project users to it.
+
 ## v3.0.0 (2026-11-29)
 
 Easier setup, separate tracks, and fewer tokens.
