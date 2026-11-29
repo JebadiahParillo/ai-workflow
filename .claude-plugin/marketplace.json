@@ -3,11 +3,15 @@
   "owner": {
     "name": "Jebadiah Parillo"
   },
+  "allowCrossMarketplaceDependenciesOn": ["mattpocock"],
   "plugins": [
     {
       "name": "ai-workflow",
       "source": "./",
-      "description": "Idea-to-shipped workflow skills for Claude Code."
+      "description": "Idea-to-shipped workflow skills for Claude Code.",
+      "dependencies": [
+        { "name": "mattpocock-skills", "marketplace": "mattpocock" }
+      ]
     }
   ]
 }

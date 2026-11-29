@@ -3,9 +3,11 @@
 
 Fails when:
 - a SKILL.md lacks frontmatter, a name matching its folder, or a description
-- a description is over 1024 characters (Agent Skills limit) or a body over 500 lines
+- a description is over 250 characters (it is in context every session) or a
+  body over 500 lines
+- a skill points at a ${CLAUDE_SKILL_DIR}/ file that doesn't exist
 - two skills share a name
-- WORKFLOW.md, README.md or a skill names a /command that is neither one of
+- README.md, docs/ or a skill's files name a /command that is neither one of
   this repo's skills nor listed in scripts/known-commands.txt
 - a JSON template doesn't parse, or a shell template has a syntax error
 - a script has CRLF line endings
@@ -48,8 +50,8 @@ for path in sorted((ROOT / "skills").glob("*/SKILL.md")):
     desc = fields.get("description", "")
     if not desc:
         problems.append(f"{rel}: missing description")
-    elif len(desc) > 1024:
-        problems.append(f"{rel}: description is {len(desc)} characters (max 1024)")
+    elif len(desc) > 250:
+        problems.append(f"{rel}: description is {len(desc)} characters (max 250)")
     lines = body.count("\n")
     if lines > 500:
         problems.append(f"{rel}: body is {lines} lines (max 500)")
@@ -64,7 +66,15 @@ for line in known_file.read_text().splitlines():
     if line:
         known.add(line.lstrip("/"))
 
-docs = [ROOT / "WORKFLOW.md", ROOT / "README.md", *sorted((ROOT / "skills").glob("*/SKILL.md"))]
+docs = [ROOT / "README.md", *sorted((ROOT / "docs").glob("*.md")),
+        *sorted((ROOT / "skills").glob("*/**/*.md"))]
+skill_ref = re.compile(r"\$\{CLAUDE_SKILL_DIR\}/([\w./-]+[\w])")
+for path in sorted((ROOT / "skills").glob("*/**/*.md")):
+    skill_dir = path.relative_to(ROOT / "skills").parts[0]
+    for n, line in enumerate(path.read_text().splitlines(), 1):
+        for m in skill_ref.finditer(line):
+            if not (ROOT / "skills" / skill_dir / m.group(1)).exists():
+                problems.append(f"{path.relative_to(ROOT)}:{n}: missing file ${{CLAUDE_SKILL_DIR}}/{m.group(1)}")
 command = re.compile(r"`/([a-z][a-z0-9-]*(?::[a-z0-9-]+)?)")
 for doc in docs:
     for n, line in enumerate(doc.read_text().splitlines(), 1):

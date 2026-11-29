@@ -1,6 +1,6 @@
 ---
 name: tracker-sync
-description: Read from and write to the repo's issue tracker (GitHub Issues, YouTrack or Basecamp) using the mapping in .claude/tracker.md. Posts pitches, bets, scopes, evidence, hill charts and review results; reads bugs and their attachments; links commits; logs time. Use whenever a workflow step says to post to, read from or update the tracker, or the user mentions a YouTrack issue ID, a Basecamp to-do or card, or a GitHub issue.
+description: Read and write the repo's tracker (GitHub Issues, YouTrack, Basecamp or another) using .claude/tracker.md. Use whenever a step posts to or reads from the tracker, or a ticket ID is named.
 ---
 
 # Tracker sync
@@ -15,6 +15,9 @@ description: Read from and write to the repo's issue tracker (GitHub Issues, You
      custom fields; values must match the project's schema.
    - **Basecamp:** the official Basecamp CLI (`basecamp ...`) or its MCP server
      (`basecamp mcp`). Use `describe` to get a tool's action schema first.
+   - **Anything else** (Jira, Linear, Trello, Notion…): the connector or CLI
+     named in `.claude/tracker.md`, mapped with its "Other" column in the
+     mapping. Use the tracker's own MCP connector if it has one.
    If the connection is missing or signed out, say which one and stop; don't
    fall back to scraping the web UI for writes.
 3. Map workflow artifacts with the table in `${CLAUDE_SKILL_DIR}/mapping.md`.

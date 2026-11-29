@@ -1,58 +1,84 @@
-# ai-workflow (v2)
+# ai-workflow (v3)
 
-My AI coding workflow for Claude Code: Basecamp's
-[Shape Up](https://basecamp.com/shapeup) (shape, bet, build, cool-down) run
-with [Matt Pocock's skills](https://github.com/mattpocock/skills), a one-time
-harness stage, GitHub Issues, YouTrack or Basecamp as the tracker, a loop for
-refining sketches people attach, rules for agents, unattended runs and
-security, and a monthly update so it stays current.
+A Claude Code plugin for taking work from idea to shipped, with one path for
+small features, one for big features, one for bugs, and extra steps when
+hardware is involved. Built on Basecamp's [Shape Up](https://basecamp.com/shapeup)
+and [Matt Pocock's skills](https://github.com/mattpocock/skills), which
+install with it.
 
-- [WORKFLOW.md](WORKFLOW.md): the stages, agents, unattended runs, security, which Claude feature to use when, the failure table, and the improvement path.
-- [skills/](skills/): the skills that fill the gaps (below).
-- [docs/learning.md](docs/learning.md): courses and reading, in order.
-- [docs/sources.md](docs/sources.md): what each rule rests on, with dates.
-- [CHANGELOG.md](CHANGELOG.md): how the workflow has changed.
+## Install (once)
+
+In Claude Code (the desktop app's Code tab, or the CLI):
+
+```
+/plugin marketplace add mattpocock/skills
+/plugin marketplace add JebadiahParillo/ai-workflow
+/plugin install ai-workflow@ai-workflow
+```
+
+Matt Pocock's skills install automatically as a dependency. Then connect
+GitHub and your tracker (see [Claude features](docs/claude-features.md)).
+
+## Set up a repo (once per repo)
+
+Open the repo and run `/setup-repo`. It asks three questions (tracker,
+hardware, Windows), then writes a short CLAUDE.md, `scripts/check`, safety
+rules, a Stop hook and a reviewer, and proves they work.
+
+Working in a Claude project? Add the repo to the project, and put "use
+`/start` for new work" in the project instructions.
+
+## Do the work
+
+Type `/start` (or just describe the work). It asks two questions and loads
+only the steps you need:
+
+| What it is | Track | Roughly |
+| ---------- | ----- | ------- |
+| **Small feature**: about bug-fix size, one area, nothing existing changes | [small-feature](skills/start/tracks/small-feature.md) | One session: write it down, test first, build, check, review, `/ship` |
+| **Big feature**: a structural change or a new capability | [big-feature](skills/start/tracks/big-feature.md) | `/shape`, `/shape bet`, spec, `/verify-reality`, build in scopes, review, `/ship`, `/harden retro` |
+| **Bug**, or hunting for a cause | [`/bug-hunt`](skills/bug-hunt/SKILL.md) | Reproduce, find the root cause, fix test-first, report, `/harden` |
+| **Hardware too** (adds to any track) | [`/hardware`](skills/hardware/SKILL.md) | Parts and CAD, PCB, firmware, or a device app; ends with a [bench check](skills/hardware/kinds/bench-check.md) |
 
 ## Skills
 
-| Skill | Stage | What it does |
-| ----- | ----- | ------------ |
-| `/harness-setup` | 0 | CLAUDE.md, `scripts/check`, deny rules, Stop hook, reviewer agent, tracker |
-| `/tracker-sync` | all | Reads and writes GitHub Issues, YouTrack or Basecamp per `.claude/tracker.md` |
-| `/shape` | 1 | Appetite, breadboards, fat-marker sketches, rabbit holes, no-gos, pitch |
-| `/visual-refine` | 1–8 | Turns attached sketches, photos and screenshots into clean, editable visuals |
-| `/betting-table` | 2 | Lays out ready pitches; records the bet and its circuit breaker |
-| `/verify-reality` | 4 | Checks every external fact in a spec against primary sources |
-| `/hill-chart` | 5 | Uphill/downhill progress per scope as SVG; flags stuck scopes |
-| `/hardware-loop` | 4–8 | Printed parts and firmware, with a hardware-in-the-loop check |
-| `/unattended-run` | 5+ | Pre-flight before `/goal`, routines, loops or overnight runs |
-| `/docs-sync` | 5–7 | Fixes docs that no longer match the code |
-| `/ship-checklist` | 7 | Pre-push and pre-release gate |
-| `/ticket-to-fix` | 8 | Bug ticket to reproduced, fixed, verified and reported |
-| `/feature-retro` | 8 | Short retro with time and cost per stage |
-| `/harden` | any | Turns a mistake into a hook, rule, test or line so it can't recur |
-| `/workflow-update` | monthly | Researches what's new and opens a sourced PR |
+| Skill | Use it to |
+| ----- | --------- |
+| `/start` | Pick the track for new work |
+| `/setup-repo` | Set up a repo once |
+| `/shape` | Shape a big feature into a pitch; `/shape bet` to choose; `/shape hill` for progress |
+| `/bug-hunt` | Fix a bug or find its cause |
+| `/hardware` | Add hardware steps: parts, PCB, firmware, device apps, bench checks |
+| `/verify-reality` | Check outside facts (parts, sizes, versions, links) against sources |
+| `/visual-refine` | Turn a sketch, photo or screenshot into a clean visual |
+| `/ship` | Gate before a PR or release, including docs that no longer match |
+| `/harden` | Turn a mistake into a guard; `/harden retro` after a big feature |
+| `/tracker-sync` | Read and write GitHub Issues, YouTrack, Basecamp or another tracker |
+| `/unattended-run` | Pre-flight before anything runs while you're away |
+| `/workflow-update` | Monthly: research what's new and open a PR to this repo |
 
-## Install
+From Matt Pocock's skills the tracks use `/tdd`, `/to-spec`, `/to-tickets`,
+`/implement`, `/grill-with-docs`, `/prototype`, `/diagnosing-bugs` and
+`/mattpocock-skills:code-review`.
 
-1. Install Matt Pocock's skills: `npx skills@latest add mattpocock/skills`,
-   then run `/setup-matt-pocock-skills` in each repo.
-2. Install this repo as a Claude Code plugin:
-   `/plugin marketplace add JebadiahParillo/ai-workflow`, then
-   `/plugin install ai-workflow@ai-workflow`. Plugin skills are namespaced, so
-   `/harden` is also reachable as `/ai-workflow:harden`. Or copy the folders in
-   `skills/` into `~/.claude/skills/`.
-3. Connect your tracker: the YouTrack connector in Claude (or
-   `claude mcp add` with your instance URL plus /mcp), the Basecamp CLI
-   (`basecamp auth login`, then `claude mcp add basecamp -- basecamp mcp`), or
-   `gh` for GitHub.
-4. In each project, run `/harness-setup` once.
-5. Schedule `/workflow-update` monthly as a routine (`/schedule`) on this repo.
+## More
 
-## Check
+- [Claude features](docs/claude-features.md): projects, threads, memory,
+  hooks, plugins, scheduled tasks, and when to use each.
+- [Guardrails](docs/guardrails.md): review, security, unattended runs, and
+  what to do when things go wrong.
+- [Token use](docs/tokens.md): how the plugin stays cheap, and habits that help.
+- [Learning](docs/learning.md) and [sources](docs/sources.md).
+- [CHANGELOG](CHANGELOG.md), including moving from v2.
 
-`scripts/check` lints the skills: frontmatter, sizes, duplicate names, every
-slash command the docs mention, and the templates. CI runs it on every push and
-PR.
+Keep it current: schedule `/workflow-update` monthly (`/schedule`) on this
+repo. `scripts/check` lints the skills; CI runs it on every PR.
+
+## Credits
+
+The tracks lean on [Matt Pocock's skills](https://github.com/mattpocock/skills)
+(MIT, © 2026 Matt Pocock), installed from his own marketplace as a plugin
+dependency, not copied here. The shaping, betting and hill-chart ideas come
+from Basecamp's [Shape Up](https://basecamp.com/shapeup) by Ryan Singer.
 
 Licence: MIT.

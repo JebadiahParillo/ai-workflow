@@ -1,6 +1,6 @@
 ---
 name: unattended-run
-description: Pre-flight checklist before work runs without someone watching (a /goal run, /loop, a /schedule routine, a claude -p script, an end-of-day agent or a cloud session). Confirms a done condition, a self-check, scoped permissions, a turn or spend cap and a human sign-off. Use before starting any long or overnight run.
+description: Pre-flight before anything runs unwatched (/goal, /loop, /schedule, claude -p, a cloud session): a done condition, a self-check, scoped access, a cap and a sign-off.
 ---
 
 # Unattended run

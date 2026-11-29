@@ -1,6 +1,6 @@
 ---
 name: workflow-update
-description: Research what has changed in AI-assisted software engineering since the last update (Claude Code releases, Claude models, Matt Pocock's skills, practitioner write-ups, courses and studies) and turn it into dated, sourced proposed changes to the ai-workflow repo, opened as a PR. Use monthly (it is meant to run as a scheduled routine), after a major Claude release, or when the user asks whether the workflow is current.
+description: Research what's new in Claude and AI-assisted engineering, propose dated, sourced changes to the ai-workflow repo, and open a PR. Meant to run monthly as a scheduled task.
 disable-model-invocation: true
 ---
 
@@ -19,7 +19,7 @@ Read the last dated section of `docs/sources.md` and the top of
 
 Check each source in `${CLAUDE_SKILL_DIR}/sources.md` for changes inside the
 window. For each change, record: what changed, the primary source URL, its
-date, and which stage, skill or table of WORKFLOW.md it touches. Primary
+date, and which track page, skill or doc it touches. Primary
 sources only; a secondary write-up counts only if it links to one you then
 open. Search for the current state ("latest", the current year), not from
 memory.
@@ -37,8 +37,8 @@ anything you can't confirm, and list it under "Unconfirmed" instead.
 - For each skill in `skills/`: does the newest guidance or a new built-in
   feature make it redundant, or change a step? A skill a built-in now covers is
   removed, not kept "just in case".
-- Compare WORKFLOW.md's model and effort table with the current model
-  configuration docs.
+- Compare the model and effort lines in `skills/start/tracks/` and
+  `skills/bug-hunt/` with the current model configuration docs.
 - Check every link in `docs/learning.md`; update the "Checked" month or
   replace dead entries.
 - If skill-creator is installed, re-run trigger and output evals for any skill
@@ -48,8 +48,13 @@ anything you can't confirm, and list it under "Unconfirmed" instead.
 
 - Add a dated section to `docs/sources.md`: each finding, its source and the
   decision (adopt, watch, reject) with one line of reasoning.
-- Make the adopted changes to WORKFLOW.md, skills and `docs/learning.md`.
-- Add a CHANGELOG entry and bump the version on the README.
+- Make the adopted changes to the skills, track pages and `docs/`.
+- Add a CHANGELOG entry and bump the version in `.claude-plugin/plugin.json`
+  and the README. **Pick the bump:** a point release (3.1, 3.2) for new
+  steps, trimmed skills, fixed facts or a new hardware kind; propose a new
+  major version (v4) only when a track is added or removed, the install
+  changes, or existing repos need `/setup-repo` re-run. Say which and why in
+  the PR, and let the user decide.
 - If the workflow's stages, skills or checklist changed, list the slides of
   the "Idea to Shipped" deck that need the same change.
 - Open a PR titled "Workflow update YYYY-MM". The user merges it.
