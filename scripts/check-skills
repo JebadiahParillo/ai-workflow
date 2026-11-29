@@ -95,7 +95,8 @@ for manifest in (ROOT / ".claude-plugin").glob("*.json"):
     except json.JSONDecodeError as e:
         problems.append(f"{manifest.relative_to(ROOT)}: invalid JSON ({e})")
 
-for sh in [*(ROOT / "skills").glob("*/templates/*.sh"), ROOT / "scripts" / "check"]:
+for sh in [*(ROOT / "skills").glob("*/templates/*.sh"), ROOT / "scripts" / "check",
+           ROOT / "skills" / "setup-repo" / "scripts" / "vendor-skills"]:
     r = subprocess.run(["bash", "-n", str(sh)], capture_output=True, text=True)
     if r.returncode != 0:
         problems.append(f"{sh.relative_to(ROOT)}: shell syntax error: {r.stderr.strip()}")
@@ -103,10 +104,25 @@ for sh in [*(ROOT / "skills").glob("*/templates/*.sh"), ROOT / "scripts" / "chec
 # Windows checkouts with core.autocrlf can turn LF into CRLF, which breaks bash
 # and shebangs. .gitattributes forces LF; this catches a checkout made before it.
 for f in [ROOT / "scripts" / "check", ROOT / "scripts" / "check-skills",
-          *(ROOT / "skills").glob("*/templates/*.sh"), *(ROOT / "skills").glob("*/scripts/*.py")]:
+          *(ROOT / "skills").glob("*/templates/*.sh"), *(ROOT / "skills").glob("*/scripts/*")]:
     if b"\r\n" in f.read_bytes():
         problems.append(f"{f.relative_to(ROOT)}: CRLF line endings; run "
                         "'git rm --cached -r -q . && git reset --hard' after .gitattributes is committed")
+
+# This repo commits its own skills into .claude/skills/ (vendor-skills) so
+# its project threads have them. Fail when that copy drifts from skills/.
+vendored = ROOT / ".claude" / "skills"
+if vendored.is_dir():
+    import filecmp
+    for src in sorted((ROOT / "skills").glob("*/")):
+        dst = vendored / src.name
+        cmp = filecmp.dircmp(src, dst) if dst.is_dir() else None
+        def differs(c):
+            return c.left_only or c.right_only or c.diff_files or c.funny_files or \
+                any(differs(s) for s in c.subdirs.values())
+        if cmp is None or differs(cmp):
+            problems.append(f".claude/skills/{src.name}: differs from skills/{src.name}; "
+                            "run skills/setup-repo/scripts/vendor-skills --source . .")
 
 for p in problems:
     print(p)

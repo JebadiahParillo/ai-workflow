@@ -12,7 +12,7 @@ build, cool-down. Each step ends in a file, so the next step starts in a
 | 3 Spec | `/to-spec`; agree the **done check** and the test seam | Opus · high | Spec with out-of-scope list, CONTEXT.md and ADRs merged |
 | 4 Check facts | `/verify-reality` | Haiku subagent · low | "Verified on" table in the spec |
 | 5 Build | `/to-tickets`, then per scope `/implement` or `/tdd`; `/shape hill` weekly | Opus · medium (Sonnet for routine scopes) | Green suite and evidence per scope |
-| 6 Review | `reviewer` agent or `/mattpocock-skills:code-review`; `/ultrareview` if risky | Opus · medium | Verified findings fixed test-first |
+| 6 Review | `reviewer` agent or Matt's `code-review` skill; `/ultrareview` if risky | Opus · medium | Verified findings fixed test-first |
 | 7 Ship | `/ship` | Haiku · low | Released to users, tracker items closed |
 | 8 Cool-down | `/harden retro`, bugs through `/bug-hunt`, then shape the next one | Sonnet · low | Harness and workflow updated |
 

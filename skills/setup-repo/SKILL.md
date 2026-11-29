@@ -34,14 +34,18 @@ the questions in step 1 in one message; do the rest without stopping.
    flashing and ordering behind `ask`. See `/hardware`.
 8. **Tracker:** run `/tracker-sync` to write `.claude/tracker.md` and confirm
    it can read one item. Least access the work needs.
-9. **Matt Pocock's skills:** run `/setup-matt-pocock-skills` if this repo
-   hasn't had it.
+9. **Commit the skills into the repo** so every session has them, including
+   Claude project threads and cloud sessions, which don't load plugins. Run
+   `${CLAUDE_SKILL_DIR}/scripts/vendor-skills` from the repo root. It copies
+   the latest ai-workflow skills and the Matt Pocock skills the tracks use
+   into `.claude/skills/`, with his licence and a `VENDORED.md` list. Then
+   run `/setup-matt-pocock-skills` if this repo hasn't had it.
 10. **Prove it:** ask for a change that breaks the check and confirm the Stop
     hook sends Claude back; ask Claude to read `.env` and confirm it's
     denied. Run `/doctor`.
 11. Commit on a branch as "Setup: …" and list what was added. If the user
     works in a Claude project, point them to `docs/projects.md` in the
-    ai-workflow repo: threads only see skills from their account or the
-    repo's `.claude/skills/`.
+    ai-workflow repo.
 
-Re-run steps 4, 5 and 10 after a model upgrade.
+Re-run steps 4, 5 and 10 after a model upgrade. To update the committed
+skills after an ai-workflow release, re-run `vendor-skills` and commit.

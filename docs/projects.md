@@ -13,17 +13,13 @@ instead, and the chat starts a thread that has the repo and the skills.
 ## Set up once
 
 1. **Make the project** and add the repo in Project settings.
-2. **Make the skills available where threads run.** Threads run in the
-   cloud, which doesn't load plugins from your computer or from the repo's
-   `.claude/settings.json`. Pick one:
-   - **Your account's plugins:** add `ai-workflow` the same way you added
-     any plugin that already shows up in your threads. Check in a thread
-     with "which skills do you have?".
-   - **Copy the skills into the repo** (works for teammates too): run
-     `npx skills@latest add JebadiahParillo/ai-workflow` and
-     `npx skills@latest add mattpocock/skills` in the repo, pick Claude Code
-     and project scope, and commit `.claude/skills/`. Re-run after each
-     release.
+2. **Commit the skills into the repo.** Threads run in the cloud, which
+   doesn't load plugins from your computer or from the repo's
+   `.claude/settings.json`, but does load skills committed in
+   `.claude/skills/`. `/setup-repo` does this for you (its `vendor-skills`
+   step), so any thread, teammate or cloud session in the repo gets
+   `/start`. To update after an ai-workflow release, ask a thread: "Re-run
+   vendor-skills and open a PR."
 3. **Project instructions.** Paste and edit:
 
    > Repo: <owner/repo>. Tracker: <GitHub Issues | YouTrack project X |

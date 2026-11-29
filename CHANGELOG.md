@@ -1,5 +1,17 @@
 # Changelog
 
+## v3.2.0 (2026-11-29)
+
+- Skills are committed into each repo. `/setup-repo` runs
+  `vendor-skills`, which copies the ai-workflow skills and the 13 Matt
+  Pocock skills the tracks use into `.claude/skills/`, with his licence and
+  a `VENDORED.md` list. Project threads, cloud sessions and teammates
+  without the plugin all get `/start`. Re-run the same script to update.
+- This repo carries its own copy, so its project threads have the skills.
+  `scripts/check` fails when the copy drifts from `skills/`.
+- In a repo with committed skills, you don't need the plugin enabled too;
+  having both lists every skill twice.
+
 ## v3.1.0 (2026-11-29)
 
 - New page, [Using a Claude project](docs/projects.md): why skills don't run

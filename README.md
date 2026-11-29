@@ -1,4 +1,4 @@
-# ai-workflow (v3.1)
+# ai-workflow (v3.2)
 
 A Claude Code plugin for taking work from idea to shipped, with one path for
 small features, one for big features, one for bugs, and extra steps when
@@ -18,16 +18,22 @@ In Claude Code (the desktop app's Code tab, or the CLI):
 
 Matt Pocock's skills install automatically as a dependency. Then connect
 GitHub and your tracker (see [Claude features](docs/claude-features.md)).
+The plugin is what lets you run `/setup-repo` in a new repo; after that,
+the repo carries its own copy of the skills.
 
 ## Set up a repo (once per repo)
 
 Open the repo and run `/setup-repo`. It asks three questions (tracker,
 hardware, Windows), then writes a short CLAUDE.md, `scripts/check`, safety
-rules, a Stop hook and a reviewer, and proves they work.
+rules, a Stop hook and a reviewer, and proves they work. It also commits the
+skills into the repo's `.claude/skills/`, so every session in the repo has
+them: Claude project threads, cloud sessions and teammates without the
+plugin. To update them later, re-run
+`skills/setup-repo/scripts/vendor-skills` (from the plugin, or from the
+copy in your repo) and commit.
 
-Working in a Claude project? Skills run in threads, not in the project chat,
-and threads need the skills made available to them. See
-[Using a Claude project](docs/projects.md).
+Working in a Claude project? Skills run in threads, not in the project chat.
+See [Using a Claude project](docs/projects.md).
 
 ## Do the work
 
@@ -59,8 +65,9 @@ only the steps you need:
 | `/workflow-update` | Monthly: research what's new and open a PR to this repo |
 
 From Matt Pocock's skills the tracks use `/tdd`, `/to-spec`, `/to-tickets`,
-`/implement`, `/grill-with-docs`, `/prototype`, `/diagnosing-bugs` and
-`/mattpocock-skills:code-review`.
+`/implement`, `/grill-with-docs`, `/prototype`, `/diagnosing-bugs` and his
+`code-review` (`/mattpocock-skills:code-review` from the plugin; in a repo
+with committed skills, the project's `/code-review`).
 
 ## More
 
