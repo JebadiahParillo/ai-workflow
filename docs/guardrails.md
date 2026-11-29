@@ -17,7 +17,7 @@ that didn't write the code, and CI.
 ## Review
 
 - The reviewer didn't write the code: the read-only `reviewer` agent, a fresh
-  session, `/mattpocock-skills:code-review`, or `/ultrareview` for risky diffs.
+  session, Matt's `code-review` skill, or `/ultrareview` for risky diffs.
 - Ask for "gaps that affect correctness, skip style", and verify each finding
   before fixing it. Real bugs get a failing test first.
 - Scale your own reading to risk: docs merge on green checks; normal changes
