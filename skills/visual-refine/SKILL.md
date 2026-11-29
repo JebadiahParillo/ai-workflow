@@ -1,6 +1,6 @@
 ---
 name: visual-refine
-description: Turn a visual a person attaches (a fat-marker sketch, whiteboard photo, breadboard, wiring sketch, marked-up screenshot, photo of a part or a print, a bug screenshot) into a clean, editable version at the right fidelity, then loop on their markup. Use whenever the user attaches or pastes an image, sketch or diagram to shape, specify, build or report something.
+description: Turn an attached sketch, whiteboard photo, screenshot or part photo into a clean, editable visual at the right fidelity, then loop on the person's markup.
 ---
 
 # Visual refine

@@ -1,5 +1,53 @@
 # Changelog
 
+## v3.0.0 (2026-11-29)
+
+Easier setup, separate tracks, and fewer tokens.
+
+- **One entry point.** `/start` asks "small feature, big feature or bug?" and
+  "hardware too?", then loads only that track's page.
+- **Tracks.** Small feature (one session, no Shape Up paperwork), big feature
+  (Shape Up: shape, bet, spec, verify, build in scopes, review, ship, retro),
+  and bug hunt (reproduce, root cause with hypotheses and bisect, fix
+  test-first, harden).
+- **Hardware add-on.** `/hardware` with one page each for parts and CAD,
+  PCBs, firmware and device apps, and a bench check that works without a
+  test rig (Claude writes the checklist, you run it) or with one.
+- **Install.** Matt Pocock's skills install as a plugin dependency, credited
+  in the README. `/setup-repo` asks three questions up front, then runs
+  without stopping.
+- **Claude features.** New page on projects, threads, project memory,
+  connectors, hooks, plugins, scheduled tasks, Docs and the desktop app.
+- **Tokens.** Descriptions cut to one or two lines (lint fails over 250
+  characters); user-run skills hide their description; detail moved into
+  pages loaded on demand. Always-loaded skill descriptions drop from about 4,100 to 1,300 characters.
+- **Trackers.** Any tracker with a connector or CLI can be added through
+  `.claude/tracker.md`.
+- WORKFLOW.md is replaced by the README, the track pages and
+  `docs/guardrails.md`, `docs/claude-features.md` and `docs/tokens.md`.
+- Versioning: point releases (3.x) for new steps, kinds or fixes; a v4 only
+  when a track is added or removed, the install changes, or repos need
+  `/setup-repo` again.
+
+### Moving from v2
+
+Reinstall the plugin (Install in the README). Repos set up with v2 keep
+working; their `scripts/check`, hooks and `.claude/tracker.md` are
+unchanged. Renamed and merged skills:
+
+| v2 | v3 |
+| -- | -- |
+| `harness-setup` | `/setup-repo` |
+| `ticket-to-fix` | `/bug-hunt` (adds the root-cause steps) |
+| `hardware-loop` | `/hardware` |
+| `betting-table` | `/shape bet` |
+| `hill-chart` | `/shape hill` |
+| `ship-checklist`, `docs-sync` | `/ship` |
+| `feature-retro` | `/harden retro` |
+| WORKFLOW.md stages 0 to 8 | The big-feature track |
+
+v2's full WORKFLOW.md is in git history at commit `ec0ffda`.
+
 ## v2 (2026-11-16)
 
 From a research pass over Anthropic's Claude Code docs and talks, practitioner

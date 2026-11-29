@@ -27,3 +27,21 @@ Notes:
   `basecamp_messages`, `basecamp_files`, `basecamp_recordings`, …) that each
   take an `action` and `params`. Start read-only jobs with
   `basecamp mcp --read-only`, and narrow domains with `--domains`.
+
+## Adding another tracker
+
+Any tracker with an MCP connector or a CLI works. In `.claude/tracker.md`,
+set `Tracker: other: <name>` and `Connect with:`, then add one line per
+artifact below the config, using the closest thing the tracker has:
+
+```
+- Pitch: <e.g. Jira issue type Epic with label pitch>
+- Bet: <e.g. a sprint or version>
+- Scope: <e.g. a child issue>
+- Bug: <e.g. issue type Bug>
+- Evidence: comment
+- Done: <the state name, set after merge>
+```
+
+If it works well, add it as a column in the table above in the ai-workflow
+repo.

@@ -1,6 +1,6 @@
 ---
 name: verify-reality
-description: Check every external fact a spec depends on (links, product listings, part numbers, sizes, prices, versions, API behaviour, licence terms) against primary sources, and record the results with a date in the spec. Use after /to-spec and before /implement, or whenever a spec, README or default cites an outside fact.
+description: Check every outside fact a spec or default depends on (links, parts, sizes, versions, API behaviour, licences) against primary sources and record them with a date.
 ---
 
 # Verify reality

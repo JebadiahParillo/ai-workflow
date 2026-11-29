@@ -1,4 +1,4 @@
-# Sources for v2
+# Sources
 
 What each change in v2 rests on, checked 2026-11-16. `/workflow-update` adds a
 dated section here each month.
@@ -27,3 +27,11 @@ dated section here each month.
 | Shape Up phases, appetite, breadboards, fat-marker sketches, rabbit holes, pitch, betting table, circuit breaker, scopes, hill charts | Ryan Singer, [Shape Up](https://basecamp.com/shapeup) (Basecamp) |
 | YouTrack remote MCP: endpoint, OAuth or permanent token, tools, `readOnlyTools`/`toolSubsets`, YouTrack 2025.3+ | [YouTrack MCP server docs](https://www.jetbrains.com/help/youtrack/cloud/model-context-protocol-server.html) |
 | Basecamp CLI with MCP server (`basecamp mcp`, `--read-only`, `--domains`) and agent skill (`basecamp setup claude`) | [basecamp/basecamp-cli README](https://github.com/basecamp/basecamp-cli) |
+
+## v3 (checked 2026-11-29)
+
+| Change | Source |
+| ------ | ------ |
+| Matt Pocock's skills as a cross-marketplace plugin dependency (`dependencies`, `allowCrossMarketplaceDependenciesOn`) | [Plugin dependencies](https://code.claude.com/docs/en/plugins/dependencies) |
+| Bundling Matt Pocock's skills is allowed with credit | [mattpocock/skills LICENSE](https://github.com/mattpocock/skills/blob/main/LICENSE) (MIT) and its `.claude-plugin/marketplace.json` (marketplace `mattpocock`, plugin `mattpocock-skills`) |
+| Short descriptions; `disable-model-invocation` keeps a skill's description out of context; supporting files load on demand | [Skills reference](https://code.claude.com/docs/en/skills) |

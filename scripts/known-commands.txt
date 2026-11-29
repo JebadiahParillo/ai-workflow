@@ -1,4 +1,4 @@
-# Commands WORKFLOW.md may name that are not skills in this repo.
+# Commands the docs may name that are not skills in this repo.
 # One per line. /workflow-update checks these still exist each month.
 
 # Matt Pocock's skills (github.com/mattpocock/skills)
