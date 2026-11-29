@@ -1,4 +1,4 @@
-# ai-workflow (v3)
+# ai-workflow (v3.1)
 
 A Claude Code plugin for taking work from idea to shipped, with one path for
 small features, one for big features, one for bugs, and extra steps when
@@ -25,8 +25,9 @@ Open the repo and run `/setup-repo`. It asks three questions (tracker,
 hardware, Windows), then writes a short CLAUDE.md, `scripts/check`, safety
 rules, a Stop hook and a reviewer, and proves they work.
 
-Working in a Claude project? Add the repo to the project, and put "use
-`/start` for new work" in the project instructions.
+Working in a Claude project? Skills run in threads, not in the project chat,
+and threads need the skills made available to them. See
+[Using a Claude project](docs/projects.md).
 
 ## Do the work
 
@@ -63,6 +64,8 @@ From Matt Pocock's skills the tracks use `/tdd`, `/to-spec`, `/to-tickets`,
 
 ## More
 
+- [Using a Claude project](docs/projects.md): setup, starting work from the
+  chat, and how threads map to the tracks.
 - [Claude features](docs/claude-features.md): projects, threads, memory,
   hooks, plugins, scheduled tasks, and when to use each.
 - [Guardrails](docs/guardrails.md): review, security, unattended runs, and
