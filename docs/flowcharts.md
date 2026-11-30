@@ -46,8 +46,9 @@ flowchart LR
   C --> D["4 Build the simplest<br/>change that turns it green"]
   D --> E["5 scripts/check"]
   E --> F["6 reviewer agent<br/>verify each finding"]
-  F --> G["7 /ship"]
-  G --> H["8 /harden if anything<br/>went wrong twice"]
+  F --> DOC["7 Docs: README, docs/<br/>and flow charts, same PR"]
+  DOC --> G["8 /ship"]
+  G --> H["9 /harden if anything<br/>went wrong twice"]
   A -. "can't name the check" .-> X["Big feature track"]
   D -. "more than one area,<br/>or uphill after a day" .-> X
 ```
@@ -69,8 +70,9 @@ flowchart TD
   HILL -- "more scopes" --> BUILD
   CUT --> BUILD
   HILL -- "all scopes done" --> REV["6 Review: reviewer agent<br/>or code-review"]
-  REV --> SHIP["7 /ship"]
-  SHIP --> COOL["8 Cool-down: /harden retro,<br/>bugs via /bug-hunt"]
+  REV --> DOC["7 Docs: README, docs/<br/>and flow charts match"]
+  DOC --> SHIP["8 /workflow-audit,<br/>then /ship"]
+  SHIP --> COOL["9 Cool-down: /harden retro,<br/>bugs via /bug-hunt"]
   COOL --> SH
   BET -. "appetite runs out:<br/>circuit breaker" .-> SH
 ```
@@ -103,9 +105,9 @@ flowchart TD
   P0["0 Bootstrap<br/>empty repo, vendor-skills, merge"] -->|.claude/skills/| P1["1 Idea: /new-app<br/>+ /grilling"]
   P1 -->|docs/brief.md| P2["2 Shape: /shape on the MVP,<br/>then /shape bet"]
   P2 -->|pitch with appetite<br/>and circuit breaker| P3["3 Architecture:<br/>/new-app architecture<br/>+ /verify-reality"]
-  P3 -->|docs/architecture.md,<br/>ADRs, GLOSSARY.md| P4["4 Repo: /new-app repo<br/>walking skeleton, CI, staging,<br/>then /setup-repo"]
-  P4 -->|skeleton deployed,<br/>scripts/check + CI green| P5["5 MVP: /new-app mvp<br/>/to-spec, /to-tickets,<br/>one scope per thread"]
-  P5 -->|every MVP scope merged<br/>with evidence| P6["6 Ship: /ship,<br/>first users, /harden retro"]
+  P3 -->|docs/architecture.md with<br/>a parts chart, ADRs, GLOSSARY.md| P4["4 Repo: /new-app repo<br/>walking skeleton, CI, staging,<br/>then /setup-repo"]
+  P4 -->|skeleton deployed, check + CI green,<br/>README and flow charts| P5["5 MVP: /new-app mvp<br/>/to-spec, /to-tickets,<br/>one scope per thread"]
+  P5 -->|every MVP scope merged<br/>with evidence and its docs| P6["6 Ship: /workflow-audit, /ship,<br/>first users, /harden retro"]
   P6 --> NEXT["Later work uses the small-feature,<br/>big-feature and bug tracks"]
 ```
 
@@ -173,7 +175,7 @@ flowchart TD
   B --> C["scripts/check (full) passes"]
   C --> D["No secrets in the diff"]
   D --> E["No test deleted, skipped<br/>or weakened without a reason"]
-  E --> F["Docs match the change"]
+  E --> F["Docs and flow charts<br/>match the change"]
   F --> G["Hardware: bench check on the PR"]
   G --> H["CI green"]
   H --> I["Tracker items linked;<br/>close after merge"]

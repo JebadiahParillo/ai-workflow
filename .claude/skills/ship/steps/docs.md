@@ -11,7 +11,9 @@ page at its docs step, and `/ship` runs it again as a gate.
   blocks (GitHub renders them; no tool to install). At least one chart of
   the main flow (what the user does, or a request's path through the parts)
   and, when there is more than one part, one of the parts and their arrows.
-  Keep a chart under about 15 nodes; split a bigger one.
+  Keep a chart under about 15 nodes; split a bigger one. For examples,
+  see ai-workflow's own
+  [flow charts](https://github.com/JebadiahParillo/ai-workflow/blob/main/docs/flowcharts.md).
 - **CLAUDE.md**: the commands.
 
 ## Steps
