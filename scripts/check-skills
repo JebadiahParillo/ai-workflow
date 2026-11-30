@@ -66,7 +66,7 @@ for line in known_file.read_text().splitlines():
     if line:
         known.add(line.lstrip("/"))
 
-docs = [ROOT / "README.md", *sorted((ROOT / "docs").glob("*.md")),
+docs = [ROOT / "README.md", *sorted((ROOT / "docs").rglob("*.md")),
         *sorted((ROOT / "skills").glob("*/**/*.md"))]
 skill_ref = re.compile(r"\$\{CLAUDE_SKILL_DIR\}/([\w./-]+[\w])")
 for path in sorted((ROOT / "skills").glob("*/**/*.md")):
