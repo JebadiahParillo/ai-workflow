@@ -41,7 +41,8 @@ See [Using a Claude project](docs/projects.md).
 
 Type `/start` (or just describe the work). It asks two questions and loads
 only the steps you need. To see a track step by step first, open its
-[walkthrough](docs/walkthroughs/README.md).
+[walkthrough](docs/walkthroughs/README.md), or see them all at a glance in
+the [flow charts](docs/flowcharts.md).
 
 | What it is | Track | Roughly |
 | ---------- | ----- | ------- |
@@ -79,6 +80,8 @@ with committed skills, the project's `/code-review`).
 
 - [Walkthroughs](docs/walkthroughs/README.md): a step-by-step slideshow for
   each track, with a Present mode.
+- [Flow charts](docs/flowcharts.md): every track, `/start`'s routing, project
+  threads and how skills reach a repo, one diagram each.
 - [Using a Claude project](docs/projects.md): setup, starting work from the
   chat, and how threads map to the tracks.
 - [Claude features](docs/claude-features.md): projects, threads, memory,
