@@ -9,10 +9,10 @@ empty one). Six phases. Each ends in a file, so the next phase starts in a
 | 0 Bootstrap | Empty repo, skills committed (see below) | Sonnet · low | Repo with `.claude/skills/` |
 | 1 Idea | `/new-app` (with `/grilling` to stress it) | Opus · high | `docs/brief.md` |
 | 2 Shape | `/shape` on the MVP, then `/shape bet` | Opus · high | Pitch with appetite and circuit breaker |
-| 3 Architecture | `/new-app architecture`, `/verify-reality` | Opus · high | `docs/architecture.md`, first ADRs, CONTEXT.md |
-| 4 Repo setup | `/new-app repo`, then `/setup-repo` | Sonnet · medium | Walking skeleton deployed, `scripts/check` and CI green |
-| 5 MVP in scopes | `/new-app mvp`: `/to-spec`, `/to-tickets`, per scope `/implement` or `/tdd` | Opus plans, Sonnet builds | Every MVP scope merged with evidence |
-| 6 Ship | `/ship`, first users, `/harden retro` | Haiku · low, Sonnet for the retro | Live for real users; next work uses the other tracks |
+| 3 Architecture | `/new-app architecture`, `/verify-reality` | Opus · high | `docs/architecture.md` with a Mermaid chart of the parts, first ADRs, GLOSSARY.md |
+| 4 Repo setup | `/new-app repo`, then `/setup-repo` | Sonnet · medium | Walking skeleton deployed, `scripts/check` and CI green, README and `docs/` with flow charts |
+| 5 MVP in scopes | `/new-app mvp`: `/to-spec`, `/to-tickets`, per scope `/implement` or `/tdd`, docs per scope | Opus plans, Sonnet builds | Every MVP scope merged with evidence and its docs |
+| 6 Ship | `/workflow-audit`, `/ship`, first users, `/harden retro` | Haiku · low, Sonnet for the retro | Audit clean, docs complete, live for real users; next work uses the other tracks |
 
 ## Bootstrap (phase 0)
 
@@ -45,6 +45,14 @@ to type it in a fresh thread or session rather than running its steps here.
 - **Money, accounts and public steps** (deploys, paid services, real trades
   or payments, app-store posts) are listed for the user to approve; never
   run them unasked. Use sandbox or demo accounts until ship.
+- **Docs ship with the code.** From phase 4 on, every PR updates the
+  README, `docs/` and the Mermaid flow charts it changes (`/ship`'s docs
+  step). Phase 6 doesn't start until a newcomer could run the app from the
+  README and follow its main flow from a chart.
+- **Audit between phases.** Phases run in separate threads, so nothing
+  remembers a skipped step. `/workflow-audit` lists each phase's evidence
+  as done, missing or not yet due; run it when a phase starts and before
+  ship.
 - **After ship,** this track is done. New work is a small feature, a big
   feature or a bug.
 

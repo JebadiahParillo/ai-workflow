@@ -3,7 +3,7 @@
 Copied by ai-workflow's `vendor-skills` on 2026-11-30. Don't edit these
 folders; re-run the script to update them. Other skills here are yours.
 
-From ai-workflow v4.0.0 (https://github.com/JebadiahParillo/ai-workflow), MIT:
+From ai-workflow v4.1.0 (https://github.com/JebadiahParillo/ai-workflow), MIT:
 - `bug-hunt`
 - `harden`
 - `hardware`
@@ -16,6 +16,7 @@ From ai-workflow v4.0.0 (https://github.com/JebadiahParillo/ai-workflow), MIT:
 - `unattended-run`
 - `verify-reality`
 - `visual-refine`
+- `workflow-audit`
 - `workflow-update`
 
 From Matt Pocock's skills, commit 255351f (https://github.com/mattpocock/skills), MIT, (c) Matt Pocock.

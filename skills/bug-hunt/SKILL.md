@@ -34,7 +34,8 @@ whole modules; at most one subagent, for a noisy log or test sweep.
 5. **Fix** test-first on `fix/<id>-<slug>`. The test from step 3 turns green;
    the fix touches the cause, not the symptom. Commit with the ticket ID.
 6. **Check** with `scripts/check`, and against the report: if it had a
-   screenshot of the wrong state, show the right one.
+   screenshot of the wrong state, show the right one. If the docs or a
+   flow chart described the wrong behaviour, fix them in the same PR.
 7. **Report** with `/tracker-sync`: the cause in one line, the PR, the test
    that now guards it, and how to verify. Mark it fixed only after merge,
    with the user's OK.

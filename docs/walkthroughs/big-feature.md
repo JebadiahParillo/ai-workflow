@@ -88,10 +88,24 @@ next step starts in a **fresh thread** from it.
 </div>
 
 <div class="slide" markdown>
-<p class="eyebrow">Step 7 · Ship · Haiku low</p>
+<p class="eyebrow">Step 7 · Docs · Sonnet low</p>
 
-## `/ship`, through CI
+## Docs and flow charts match the change
 
+- README, `docs/` and every Mermaid flow chart the change touches, in the
+  same PR as the code.
+- A new flow gets a chart. Nothing to change? The PR says so.
+
+<p class="out">Ends with: docs and charts that match</p>
+</div>
+
+<div class="slide" markdown>
+<p class="eyebrow">Step 8 · Ship · Haiku low</p>
+
+## `/workflow-audit`, then `/ship`
+
+- `/workflow-audit` lists each step's evidence: done, missing or not yet
+  due. Close the gaps first.
 - Same gate as every track. Release assets come from CI.
 - Done means in users' hands, not merged.
 
@@ -99,7 +113,7 @@ next step starts in a **fresh thread** from it.
 </div>
 
 <div class="slide accent" markdown>
-<p class="eyebrow">Step 8 · Cool-down · Sonnet low</p>
+<p class="eyebrow">Step 9 · Cool-down · Sonnet low</p>
 
 ## Retro, harden, shape the next one
 

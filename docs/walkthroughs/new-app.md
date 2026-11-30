@@ -74,7 +74,7 @@ Skills load from the repo, so it comes before the idea work.
 
 **Run** `/new-app architecture`, `/verify-reality`, `/grill-with-docs`
 
-<p class="out">Ends with: docs/architecture.md, ADRs, CONTEXT.md</p>
+<p class="out">Ends with: docs/architecture.md with a Mermaid chart, ADRs, GLOSSARY.md</p>
 </div>
 
 <div class="slide" markdown>
@@ -86,10 +86,12 @@ Skills load from the repo, so it comes before the idea work.
 - One trivial path through every part, with one end-to-end test.
 - `.env.example`, CI, a staging deploy.
 - `/setup-repo`: `scripts/check`, CLAUDE.md, hooks, reviewer, tracker.
+- README (what, how to run, how to check) and `docs/` with Mermaid flow
+  charts of the parts and the skeleton's path.
 
 **Run** `/new-app repo`, `/setup-repo`
 
-<p class="out">Ends with: skeleton live on staging, check and CI green</p>
+<p class="out">Ends with: skeleton live on staging, check and CI green, README and charts</p>
 </div>
 
 <div class="slide" markdown>
@@ -100,7 +102,7 @@ Skills load from the repo, so it comes before the idea work.
 - `/to-spec` from the pitch, `/to-tickets` into scopes like "add a book",
   not layers like "database".
 - One fresh thread per scope: `/implement` or `/tdd`. Each ends green,
-  reviewed and on staging.
+  reviewed, with its docs and charts updated, and on staging.
 - `/shape hill` weekly. The circuit breaker holds.
 - Use it yourself before ship.
 
@@ -114,6 +116,8 @@ Skills load from the repo, so it comes before the idea work.
 
 ## Live, then it's an ordinary repo
 
+- `/workflow-audit`: every phase's evidence is there, and the README and
+  charts describe what ships.
 - `/ship`, then the production deploy, with your OK.
 - First users; check the success measure from the brief.
 - `/harden retro`. From here, new work is a small feature, a big feature

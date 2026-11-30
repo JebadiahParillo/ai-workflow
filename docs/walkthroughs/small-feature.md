@@ -84,11 +84,27 @@ nothing existing changes. No Shape Up paperwork.
 </div>
 
 <div class="slide" markdown>
-<p class="eyebrow">Step 7 · Ship</p>
+<p class="eyebrow">Step 7 · Docs</p>
+
+## Docs and charts in the same PR
+
+- Users see the change, or a flow changed? Update the README, `docs/` and
+  the Mermaid flow chart that shows it.
+- Nothing to change? Say so in the PR.
+
+!!! example "CSV export"
+    The README's "Tasks page" section gains one line on the export button;
+    the tasks flow chart gets an "Export CSV" step.
+
+<p class="out">Ends with: docs that match, or "Docs: no change needed"</p>
+</div>
+
+<div class="slide" markdown>
+<p class="eyebrow">Step 8 · Ship</p>
 
 ## `/ship`
 
-- Clean tree, full check, no secrets, no weakened tests, docs updated, CI
+- Clean tree, full check, no secrets, no weakened tests, docs and charts checked again, CI
   green, tracker linked.
 - Anything public is listed for you to approve.
 
@@ -96,7 +112,7 @@ nothing existing changes. No Shape Up paperwork.
 </div>
 
 <div class="slide accent" markdown>
-<p class="eyebrow">Step 8 · Afterwards</p>
+<p class="eyebrow">Step 9 · Afterwards</p>
 
 ## Went wrong twice? `/harden` it
 
