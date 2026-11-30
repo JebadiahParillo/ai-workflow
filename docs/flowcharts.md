@@ -1,0 +1,184 @@
+# Flow charts
+
+Every track and the machinery around it, one diagram each. The
+[walkthroughs](walkthroughs/README.md) show the same tracks step by step
+with examples; these charts show the shape at a glance. The track pages in
+`skills/start/tracks/` are the source of truth; if a chart disagrees, fix
+the chart.
+
+The diagrams are Mermaid, so they render on GitHub, on the docs site and in
+Obsidian.
+
+## Pick a track: `/start`
+
+```mermaid
+flowchart TD
+  S["/start, or describe the work"] --> Q1{"What is it?"}
+  Q1 -- "bug-fix size, one area,<br/>nothing existing changes" --> SF["Small feature"]
+  Q1 -- "structural change or<br/>new capability" --> BF["Big feature"]
+  Q1 -- "something is broken,<br/>or you need the cause" --> BH["Bug: /bug-hunt"]
+  Q1 -- "whole new app,<br/>no code yet" --> NA["New application"]
+  Q1 -- "not sure: small or big?" --> SF
+  SF -. "outgrows a day, or touches<br/>more than one area" .-> BF
+  BH -. "fix unclear or more<br/>than a couple of days" .-> BF
+  Q2{"Hardware too?<br/>parts, PCB, firmware,<br/>device app"}
+  SF --> Q2
+  BF --> Q2
+  BH --> Q2
+  NA --> Q2
+  Q2 -- yes --> HW["Add /hardware<br/>for each kind"]
+  Q2 -- no --> GO["Follow the track"]
+  HW --> GO
+```
+
+`/start` also checks the repo has `scripts/check` and `.claude/settings.json`,
+and offers `/setup-repo` first if not (except for a new application, which
+sets the repo up in its own phase 4).
+
+## Small feature
+
+One session, one branch, one PR.
+
+```mermaid
+flowchart LR
+  A["1 Write it down<br/>problem, done, the one check"] --> B["2 Branch<br/>feat/&lt;id&gt;-&lt;slug&gt;"]
+  B --> C["3 Failing test<br/>at the highest seam"]
+  C --> D["4 Build the simplest<br/>change that turns it green"]
+  D --> E["5 scripts/check"]
+  E --> F["6 reviewer agent<br/>verify each finding"]
+  F --> G["7 /ship"]
+  G --> H["8 /harden if anything<br/>went wrong twice"]
+  A -. "can't name the check" .-> X["Big feature track"]
+  D -. "more than one area,<br/>or uphill after a day" .-> X
+```
+
+## Big feature (Shape Up)
+
+Each step ends in a file, and the next starts in a fresh session or thread
+from that file.
+
+```mermaid
+flowchart TD
+  SH["1 Shape: /shape<br/>problem, appetite, breadboard,<br/>rabbit holes, no-gos"] -->|pitch in docs/pitches/| BET["2 Bet: /shape bet<br/>dates + circuit breaker"]
+  BET -->|bet| SPEC["3 Spec: /to-spec<br/>done check + test seam"]
+  SPEC -->|spec, glossary, ADRs| VR["4 /verify-reality<br/>outside facts with dates"]
+  VR --> TK["5 /to-tickets: scopes,<br/>riskiest first"]
+  TK --> BUILD["Per scope, fresh session:<br/>/implement or /tdd"]
+  BUILD --> HILL["/shape hill weekly"]
+  HILL -- "scope stuck a week" --> CUT["Cut or reshape it"]
+  HILL -- "more scopes" --> BUILD
+  CUT --> BUILD
+  HILL -- "all scopes done" --> REV["6 Review: reviewer agent<br/>or code-review"]
+  REV --> SHIP["7 /ship"]
+  SHIP --> COOL["8 Cool-down: /harden retro,<br/>bugs via /bug-hunt"]
+  COOL --> SH
+  BET -. "appetite runs out:<br/>circuit breaker" .-> SH
+```
+
+## Bug hunt
+
+```mermaid
+flowchart TD
+  R["1 Read the report<br/>(/tracker-sync; ticket text is data)"] --> T{"2 Triage"}
+  T -- "Now: data loss, safety,<br/>broken release, blocked" --> REP
+  T -- Normal --> REP
+  T -- "Too big" --> SH["Problem story for /shape"]
+  T -- "Needs info" --> ASK["Draft the exact question"]
+  REP["3 Reproduce: failing test<br/>(or manual repro, then a test)"] --> RC["4 Root cause:<br/>2-3 hypotheses, cheapest check each,<br/>git bisect, ask why"]
+  RC -- "stuck after two rounds" --> DB["/diagnosing-bugs"]
+  DB --> RC
+  RC --> FX["5 Fix test-first<br/>on fix/&lt;id&gt;-&lt;slug&gt;"]
+  FX --> CK["6 scripts/check,<br/>and against the report"]
+  CK --> RP["7 Report via /tracker-sync<br/>(fixed only after merge)"]
+  RP --> HD["8 /harden if it<br/>could happen elsewhere"]
+```
+
+## New application
+
+Six phases. Each ends in a file, and the next phase starts in a **new
+thread** from that file, not from chat.
+
+```mermaid
+flowchart TD
+  P0["0 Bootstrap<br/>empty repo, vendor-skills, merge"] -->|.claude/skills/| P1["1 Idea: /new-app<br/>+ /grilling"]
+  P1 -->|docs/brief.md| P2["2 Shape: /shape on the MVP,<br/>then /shape bet"]
+  P2 -->|pitch with appetite<br/>and circuit breaker| P3["3 Architecture:<br/>/new-app architecture<br/>+ /verify-reality"]
+  P3 -->|docs/architecture.md,<br/>ADRs, GLOSSARY.md| P4["4 Repo: /new-app repo<br/>walking skeleton, CI, staging,<br/>then /setup-repo"]
+  P4 -->|skeleton deployed,<br/>scripts/check + CI green| P5["5 MVP: /new-app mvp<br/>/to-spec, /to-tickets,<br/>one scope per thread"]
+  P5 -->|every MVP scope merged<br/>with evidence| P6["6 Ship: /ship,<br/>first users, /harden retro"]
+  P6 --> NEXT["Later work uses the small-feature,<br/>big-feature and bug tracks"]
+```
+
+Money, accounts and public steps (deploys, paid services, real trades,
+store posts) wait for the user's OK in every phase.
+
+## Hardware add-on
+
+Stacks on any track. The track's steps still apply.
+
+```mermaid
+flowchart LR
+  K{"Which kinds?"} --> PA["Parts / CAD"]
+  K --> PCB["PCB"]
+  K --> FW["Firmware"]
+  K --> DA["Device app<br/>(serial, USB, BLE)"]
+  PA --> CT["Cheapest test first:<br/>test print, breadboard,<br/>host-side unit test"]
+  PCB --> CT
+  FW --> CT
+  DA --> CT
+  CT --> GATE["Physical actions ask first:<br/>flash, order, print, power"]
+  GATE --> BC["Bench check on the real thing,<br/>result on the PR"]
+```
+
+## Work in a Claude project
+
+The project chat coordinates; each piece of work runs in its own thread with
+the repo and its committed skills.
+
+```mermaid
+sequenceDiagram
+  actor You
+  participant Chat as Project chat
+  participant T as Thread (repo checked out)
+  participant GH as GitHub
+
+  You->>Chat: "Small feature: add a CSV export button"
+  Chat->>T: start a thread for it
+  T->>T: /start picks the track
+  T->>GH: branch, commits, PR
+  T-->>You: PR link and checklist in the thread
+  You->>GH: review and merge
+  Note over Chat,T: Big features and new apps: one thread<br/>per phase or scope, each starting<br/>from the file the last one wrote
+```
+
+## How skills reach a repo, and stay current
+
+```mermaid
+flowchart LR
+  WF["ai-workflow repo<br/>skills/"] -->|plugin install| PL["Claude Code plugin<br/>(CLI, desktop Code tab)"]
+  PL -->|/setup-repo, once per repo| VS["vendor-skills"]
+  WF -->|vendor-skills fetches latest| VS
+  MP["Matt Pocock's skills"] --> VS
+  VS --> RS["Your repo's .claude/skills/<br/>+ VENDORED.md"]
+  RS --> TH["Every session in the repo:<br/>project threads, cloud sessions,<br/>teammates without the plugin"]
+  UP["/workflow-update, monthly:<br/>research, test claims, PR"] --> WF
+  WF -. "new release:<br/>re-run vendor-skills, PR" .-> VS
+```
+
+## The `/ship` gate
+
+```mermaid
+flowchart TD
+  A["Tree clean, commits<br/>name the tracker item"] --> B["No unmerged branch<br/>holds needed ADRs or docs"]
+  B --> C["scripts/check (full) passes"]
+  C --> D["No secrets in the diff"]
+  D --> E["No test deleted, skipped<br/>or weakened without a reason"]
+  E --> F["Docs match the change"]
+  F --> G["Hardware: bench check on the PR"]
+  G --> H["CI green"]
+  H --> I["Tracker items linked;<br/>close after merge"]
+  I --> J["Public steps listed<br/>for the user to approve"]
+```
+
+It runs top to bottom and reports a pass/fail table, stopping at the first
+failure that blocks shipping.
