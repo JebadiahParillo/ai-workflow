@@ -1,5 +1,36 @@
 # Changelog
 
+## v4.1.0 (2026-11-30)
+
+Docs are a step of every track, and a new audit checks that no phase was
+skipped.
+
+- **Docs step.** Every track now has one: README, `docs/` and **Mermaid
+  flow charts** change in the same PR as the work. `/ship`'s docs page
+  became "Docs and flow charts": what a repo keeps current, how to find and
+  update the charts a change touches, and "Docs: no change needed" in the
+  PR when nothing does. Small feature gains step 7 (Docs), big feature
+  step 7 (Docs) before ship, and bug hunt fixes docs that described the
+  bug.
+- **New application.** Architecture draws the parts as a Mermaid chart (the
+  template has a starter). Repo setup adds a README and `docs/` with the
+  parts chart and the skeleton's flow. Each MVP scope updates its docs, and
+  ship waits until the README and charts describe what ships.
+- **`/workflow-audit`** (user-run, so it adds nothing to the always-loaded
+  descriptions). Reads the repo's track and lists each phase's evidence
+  (brief, pitch, bet, architecture and ADRs, check and CI, spec, scopes,
+  hill updates, docs, ship, retro) as done, missing, skipped or not yet
+  due, with the step that closes each gap. Read-only. Run it when a phase
+  starts and before ship on the new-app and big-feature tracks.
+- The tracks now name `GLOSSARY.md`, the file Matt's `domain-modeling`
+  writes, instead of `CONTEXT.md`. The audit accepts either.
+- Walkthroughs gain the docs slides and the audit.
+
+### Moving from v4.0
+
+Nothing breaks. Re-run `vendor-skills` in each repo with committed skills
+so threads get `/workflow-audit` and the docs step.
+
 ## v4.0.0 (2026-11-30)
 
 A fourth track, and the walkthroughs are back.

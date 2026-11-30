@@ -1,4 +1,4 @@
-# ai-workflow (v4.0)
+# ai-workflow (v4.1)
 
 A Claude Code plugin for taking work from idea to shipped, with one path for
 small features, one for big features, one for bugs, one for building a new
@@ -45,10 +45,10 @@ only the steps you need. To see a track step by step first, open its
 
 | What it is | Track | Roughly |
 | ---------- | ----- | ------- |
-| **Small feature**: about bug-fix size, one area, nothing existing changes | [small-feature](skills/start/tracks/small-feature.md) | One session: write it down, test first, build, check, review, `/ship` |
-| **Big feature**: a structural change or a new capability | [big-feature](skills/start/tracks/big-feature.md) | `/shape`, `/shape bet`, spec, `/verify-reality`, build in scopes, review, `/ship`, `/harden retro` |
+| **Small feature**: about bug-fix size, one area, nothing existing changes | [small-feature](skills/start/tracks/small-feature.md) | One session: write it down, test first, build, check, review, docs, `/ship` |
+| **Big feature**: a structural change or a new capability | [big-feature](skills/start/tracks/big-feature.md) | `/shape`, `/shape bet`, spec, `/verify-reality`, build in scopes, review, docs, `/workflow-audit`, `/ship`, `/harden retro` |
 | **Bug**, or hunting for a cause | [`/bug-hunt`](skills/bug-hunt/SKILL.md) | Reproduce, find the root cause, fix test-first, report, `/harden` |
-| **New application**: a whole new app from an idea, no code yet | [new-app](skills/start/tracks/new-app.md) | Empty repo with skills, `/new-app` brief, `/shape` the MVP, `/new-app architecture`, `/new-app repo` (walking skeleton, `/setup-repo`), `/new-app mvp` in scopes, `/ship` |
+| **New application**: a whole new app from an idea, no code yet | [new-app](skills/start/tracks/new-app.md) | Empty repo with skills, `/new-app` brief, `/shape` the MVP, `/new-app architecture`, `/new-app repo` (walking skeleton, `/setup-repo`), `/new-app mvp` in scopes, `/workflow-audit`, `/ship` |
 | **Hardware too** (adds to any track) | [`/hardware`](skills/hardware/SKILL.md) | Parts and CAD, PCB, firmware, or a device app; ends with a [bench check](skills/hardware/kinds/bench-check.md) |
 
 ## Skills
@@ -63,9 +63,10 @@ only the steps you need. To see a track step by step first, open its
 | `/hardware` | Add hardware steps: parts, PCB, firmware, device apps, bench checks |
 | `/verify-reality` | Check outside facts (parts, sizes, versions, links) against sources |
 | `/visual-refine` | Turn a sketch, photo or screenshot into a clean visual |
-| `/ship` | Gate before a PR or release, including docs that no longer match |
+| `/ship` | Gate before a PR or release, including docs and flow charts that no longer match |
 | `/harden` | Turn a mistake into a guard; `/harden retro` after a big feature |
 | `/tracker-sync` | Read and write GitHub Issues, YouTrack, Basecamp or another tracker |
+| `/workflow-audit` | Check a repo against its track: each phase's evidence done, missing or not yet due |
 | `/unattended-run` | Pre-flight before anything runs while you're away |
 | `/workflow-update` | Monthly: research what's new and open a PR to this repo |
 

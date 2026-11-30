@@ -12,12 +12,14 @@ app.
 3. **Build** one scope per fresh thread or session: `/implement`, or `/tdd`
    when the seam is unclear. Sonnet for routine scopes. Commit per scope
    with the tracker ID. Independent scopes can run in parallel threads.
-4. **Each scope ends** with `scripts/check` green, the reviewer pass, and
-   the change deployed to staging.
+4. **Each scope ends** with `scripts/check` green, the reviewer pass, its
+   docs and flow charts updated (`/ship`'s docs step), and the change
+   deployed to staging.
 5. **Weekly** `/shape hill`. A scope that hasn't moved in a week is a
    rabbit hole: cut it or reshape it. At the appetite, the circuit breaker
    applies; whatever is done is what ships.
 6. **Use it yourself** on staging before ship: run the success measure from
    the brief by hand. File what breaks through `/bug-hunt`.
 
-Next: `/ship`, then `/harden retro`.
+Next: `/workflow-audit`, fix what it reports missing, then `/ship` and
+`/harden retro`.

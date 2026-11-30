@@ -20,8 +20,11 @@ existing behaviour unchanged. One session, one branch, one PR.
 6. **Review** by something that didn't write it: the read-only `reviewer`
    agent ("report gaps that affect correctness, skip style"). Verify each
    finding before fixing it.
-7. **Ship** with `/ship` (it also fixes docs that no longer match).
-8. If anything went wrong twice, `/harden` it. No retro needed.
+7. **Docs.** If users or a flow see the change, update the README,
+   `docs/` and the Mermaid flow chart that shows it, in this PR (`/ship`'s
+   docs step says how). Nothing to change? Say so in the PR.
+8. **Ship** with `/ship` (it checks the docs again).
+9. If anything went wrong twice, `/harden` it. No retro needed.
 
 **Escalate** to [big-feature.md](big-feature.md) if, at step 4, the change
 touches more than one area, changes how something existing works, or is

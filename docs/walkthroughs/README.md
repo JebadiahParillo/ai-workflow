@@ -9,8 +9,8 @@ one. **Present** (top right of each walkthrough) shows one slide per screen.
 
 | Walkthrough | When | Slides |
 | ----------- | ---- | ------ |
-| [Small feature](small-feature.md) | About bug-fix size, one area | 8 |
-| [Big feature](big-feature.md) | A structural change or a new capability | 8 |
+| [Small feature](small-feature.md) | About bug-fix size, one area | 9 |
+| [Big feature](big-feature.md) | A structural change or a new capability | 9 |
 | [Bug hunt](bug-hunt.md) | Something is broken, or you need the cause | 8 |
 | [New application](new-app.md) | A whole new app from an idea | 8 |
 | [Hardware add-on](hardware.md) | Parts, PCBs, firmware or a device app, on any track | 6 |
