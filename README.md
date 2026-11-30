@@ -1,8 +1,8 @@
-# ai-workflow (v3.2)
+# ai-workflow (v4.0)
 
 A Claude Code plugin for taking work from idea to shipped, with one path for
-small features, one for big features, one for bugs, and extra steps when
-hardware is involved. Built on Basecamp's [Shape Up](https://basecamp.com/shapeup)
+small features, one for big features, one for bugs, one for building a new
+application from an idea, and extra steps when hardware is involved. Built on Basecamp's [Shape Up](https://basecamp.com/shapeup)
 and [Matt Pocock's skills](https://github.com/mattpocock/skills), which
 install with it.
 
@@ -40,13 +40,15 @@ See [Using a Claude project](docs/projects.md).
 ## Do the work
 
 Type `/start` (or just describe the work). It asks two questions and loads
-only the steps you need:
+only the steps you need. To see a track step by step first, open its
+[walkthrough](docs/walkthroughs/README.md).
 
 | What it is | Track | Roughly |
 | ---------- | ----- | ------- |
 | **Small feature**: about bug-fix size, one area, nothing existing changes | [small-feature](skills/start/tracks/small-feature.md) | One session: write it down, test first, build, check, review, `/ship` |
 | **Big feature**: a structural change or a new capability | [big-feature](skills/start/tracks/big-feature.md) | `/shape`, `/shape bet`, spec, `/verify-reality`, build in scopes, review, `/ship`, `/harden retro` |
 | **Bug**, or hunting for a cause | [`/bug-hunt`](skills/bug-hunt/SKILL.md) | Reproduce, find the root cause, fix test-first, report, `/harden` |
+| **New application**: a whole new app from an idea, no code yet | [new-app](skills/start/tracks/new-app.md) | Empty repo with skills, `/new-app` brief, `/shape` the MVP, `/new-app architecture`, `/new-app repo` (walking skeleton, `/setup-repo`), `/new-app mvp` in scopes, `/ship` |
 | **Hardware too** (adds to any track) | [`/hardware`](skills/hardware/SKILL.md) | Parts and CAD, PCB, firmware, or a device app; ends with a [bench check](skills/hardware/kinds/bench-check.md) |
 
 ## Skills
@@ -55,6 +57,7 @@ only the steps you need:
 | ----- | --------- |
 | `/start` | Pick the track for new work |
 | `/setup-repo` | Set up a repo once |
+| `/new-app` | New application: the brief, then `architecture`, `repo` and `mvp` phases |
 | `/shape` | Shape a big feature into a pitch; `/shape bet` to choose; `/shape hill` for progress |
 | `/bug-hunt` | Fix a bug or find its cause |
 | `/hardware` | Add hardware steps: parts, PCB, firmware, device apps, bench checks |
@@ -73,6 +76,8 @@ with committed skills, the project's `/code-review`).
 
 ## More
 
+- [Walkthroughs](docs/walkthroughs/README.md): a step-by-step slideshow for
+  each track, with a Present mode.
 - [Using a Claude project](docs/projects.md): setup, starting work from the
   chat, and how threads map to the tracks.
 - [Claude features](docs/claude-features.md): projects, threads, memory,

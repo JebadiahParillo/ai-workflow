@@ -19,6 +19,6 @@ find .site-src -name '*.md' -exec sed -i 's#SKILL\.md\([)#]\)#README.md\1#g' {} 
 find .site-src/skills -name README.md | while read -r f; do
   awk 'NR==1 && $0=="---" {fm=1; next} fm && $0=="---" {fm=0; next} !fm' "$f" > "$f.tmp" && mv "$f.tmp" "$f"
 done
-cp site/extra.css .site-src/
+cp site/extra.css site/extra.js .site-src/
 if [ "${1:-}" = serve ]; then exec ${DOCS_BUILDER:-zensical} serve; fi
 ${DOCS_BUILDER:-zensical} build

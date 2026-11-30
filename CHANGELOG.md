@@ -1,5 +1,34 @@
 # Changelog
 
+## v4.0.0 (2026-11-30)
+
+A fourth track, and the walkthroughs are back.
+
+- **New application track.** `/start` now offers "new application": a whole
+  app from an idea. Six phases, each ending in a file and starting in a
+  fresh thread: bootstrap (empty repo with the skills committed), idea
+  (`/new-app` writes `docs/brief.md`), shape (`/shape` and `/shape bet` on
+  the MVP), architecture (`/new-app architecture`, with `/verify-reality`
+  and ADRs), repo setup (`/new-app repo`: a walking skeleton, CI, staging,
+  then `/setup-repo`), MVP in scopes (`/new-app mvp`), and ship.
+- `/new-app` is user-run (`disable-model-invocation`), so it adds nothing to
+  the always-loaded descriptions; it reads one phase page at a time.
+- **Walkthroughs.** `docs/walkthroughs/` has a step-by-step slideshow for
+  each track (small feature, big feature, bug hunt, new application) and the
+  hardware add-on, rebuilt from the v2 "Idea to Shipped" deck for v4. On the
+  docs site, arrow keys move between slides and Present shows one per
+  screen.
+- [Using a Claude project](docs/projects.md) adds how to start a new app in
+  its own project, with paste-ready project instructions.
+- `/workflow-update` now updates the walkthroughs instead of listing deck
+  slides. `scripts/check` also lints commands named in `docs/` subfolders.
+
+### Moving from v3
+
+Nothing breaks. Update the plugin, then re-run `vendor-skills` in each repo
+with committed skills (in a project: "Re-run vendor-skills and open a PR")
+so threads get `/new-app` and the new `/start`.
+
 ## v3.2.0 (2026-11-29)
 
 - Skills are committed into each repo. `/setup-repo` runs

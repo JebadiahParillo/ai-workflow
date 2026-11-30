@@ -61,3 +61,32 @@ The project shares one memory across the chat and threads. Let it keep
 decisions and preferences ("small = bug-sized", "no test rig"). Repo facts
 (commands, gotchas) belong in CLAUDE.md, so they work outside the project
 too.
+
+## Start a new application in its own project
+
+For a whole new app, give it its own Claude project and repo, then follow
+the [new-application track](../skills/start/tracks/new-app.md)
+([walkthrough](walkthroughs/new-app.md)).
+
+1. **Create an empty GitHub repo** with a README, and make a new Claude
+   project. In Project settings, add the new repo and
+   `JebadiahParillo/ai-workflow` (the second one lets threads fetch the
+   skills).
+2. **Project instructions.** Paste and edit:
+
+   > This project builds <app>: <one line on what it does and for whom>.
+   > Repo: <owner/repo>. Tracker: <GitHub Issues | YouTrack | Basecamp>.
+   > Follow ai-workflow's new-application track: every thread starts with
+   > `/start`, and each phase (brief, shape, architecture, repo, MVP scopes,
+   > ship) runs in its own thread from the file the last phase wrote. Use
+   > sandbox or demo accounts until ship. Never spend money, place real
+   > orders or trades, or deploy to production without my OK. Open a PR for
+   > every change.
+
+3. **Commit the skills.** In the project chat: "Thread: run ai-workflow's
+   `skills/setup-repo/scripts/vendor-skills` on <owner/repo>, commit the
+   result on a branch and open a PR." Merge it. Full `/setup-repo` comes
+   later, in the repo phase, once there's code.
+4. **Start.** In the chat: "New application: <the idea in a few
+   sentences>." The thread runs `/start`, picks the new-application track,
+   and starts the brief with `/new-app`.

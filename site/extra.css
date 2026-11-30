@@ -1,3 +1,47 @@
 /* Small tweaks on top of the default theme. */
 .md-typeset table:not([class]) { font-size: .75rem; }
 .md-typeset h1 { font-weight: 700; }
+
+/* Walkthrough slides (docs/walkthroughs/). Each step is one card. */
+.md-typeset .slide {
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-left: .35rem solid var(--md-accent-fg-color);
+  border-radius: .5rem;
+  padding: .4rem 1.4rem 1rem;
+  margin: 1.6rem 0;
+  scroll-margin-top: 4.5rem;
+}
+.md-typeset .slide.cover { border-left-color: var(--md-default-fg-color); }
+.md-typeset .slide.accent { background: var(--md-accent-fg-color--transparent); }
+.md-typeset .slide h2 { margin-top: .4rem; }
+.md-typeset .slide .eyebrow {
+  font-family: var(--md-code-font-family);
+  font-size: .7rem; letter-spacing: .06em; text-transform: uppercase;
+  color: var(--md-accent-fg-color); margin: .6rem 0 0;
+}
+.md-typeset .slide .out {
+  background: var(--md-default-fg-color); color: var(--md-default-bg-color);
+  border-radius: .3rem; padding: .5rem .9rem; font-size: .75rem;
+}
+.md-typeset .slide.current { box-shadow: 0 0 0 2px var(--md-accent-fg-color); }
+.slide-present {
+  position: fixed; right: 1rem; bottom: 1rem; z-index: 5;
+  font: inherit; font-size: .7rem; cursor: pointer;
+  padding: .4rem .8rem; border-radius: .3rem; border: 0;
+  background: var(--md-accent-fg-color); color: var(--md-accent-bg-color);
+}
+/* Present mode: one slide per screen, everything else hidden. */
+body.presenting .md-header, body.presenting .md-tabs, body.presenting .md-sidebar,
+body.presenting .md-footer, body.presenting .md-content__inner > h1 { display: none; }
+body.presenting .md-main__inner { margin: 0; max-width: none; }
+body.presenting .md-content { max-width: 60rem; margin: 0 auto; }
+body.presenting .md-typeset .slide {
+  min-height: 100vh; margin: 0; border: 0; border-radius: 0; box-shadow: none;
+  display: flex; flex-direction: column; justify-content: center;
+  font-size: 1.15rem; scroll-snap-align: start; scroll-margin-top: 0;
+}
+body.presenting .md-typeset .slide h2 { font-size: 2rem; }
+html.presenting { scroll-snap-type: y mandatory; }
+@media print { .slide-present { display: none; } .md-typeset .slide { break-inside: avoid; } }
+body.presenting .md-typeset .slide .admonition,
+body.presenting .md-typeset .slide .out { font-size: 1rem; }

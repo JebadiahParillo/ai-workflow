@@ -35,6 +35,7 @@ theme:
     - toc.follow
 
 extra_css: [extra.css]
+extra_javascript: [extra.js]
 
 markdown_extensions:
   - admonition
@@ -44,6 +45,7 @@ markdown_extensions:
   - pymdownx.superfences
   - pymdownx.details
   - attr_list
+  - md_in_html
   - mdx_truly_sane_lists: {nested_indent: 3}
 
 validation:
