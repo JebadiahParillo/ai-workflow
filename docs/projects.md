@@ -37,16 +37,16 @@ Say the track and the thing. One message per piece of work:
 | You type in the chat | The thread runs |
 | -------------------- | --------------- |
 | "Small feature: add a CSV export button" | `/start`, small-feature track |
-| "Big feature: multi-device sync" | `/start`, big-feature track, starting with `/shape` |
+| "Big feature: multi-device sync" | `/start`, big-feature track: `/shape` if it isn't settled, else the spec |
 | "Bug: YT-123, app freezes on reconnect" | `/bug-hunt` |
 | "Small feature, firmware: debounce the foot switch" | `/start` plus `/hardware` firmware page |
-| "Bet on the next cycle" | `/shape bet` |
+| "Bet on one of these pitches" | `/shape bet` |
 | "Where's the sync bet?" | `/shape hill` |
 
 ## How threads map to the tracks
 
 - **Small feature or bug:** one thread from start to merged PR.
-- **Big feature:** one thread per step that ends in a file: shape, then
+- **Big feature:** one thread per step that ends in a file: shape (if needed), then
   spec and verify, then one thread per scope, then ship and retro. Each new
   thread starts from the pitch or spec, not from chat history, which keeps
   every thread small.

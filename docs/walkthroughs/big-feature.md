@@ -15,12 +15,15 @@ next step starts in a **fresh thread** from it.
 </div>
 
 <div class="slide" markdown>
-<p class="eyebrow">Step 1 · Shape · Opus high</p>
+<p class="eyebrow">Step 1 · Shape (if needed) · Opus high</p>
 
 ## Shape the idea into a pitch
 
-- A specific problem story, then the **appetite**: a fixed time limit, not
-  an estimate.
+- **Only if** the problem isn't pinned down, there are real alternatives,
+  an unknown could blow the budget, or someone else must agree. Otherwise
+  skip to the spec and write "Shaping skipped: why".
+- A specific problem story, then the **budget**: how many scopes it's
+  worth (small up to 3, big up to 8), not weeks.
 - Rough elements: a breadboard for flows, a fat-marker sketch for layout.
   Attach yours; `/visual-refine` cleans it up.
 - Patch, cut or spike every rabbit hole. List the no-gos.
@@ -28,7 +31,7 @@ next step starts in a **fresh thread** from it.
 **Run** `/shape`, `/visual-refine`, `/grill-with-docs`
 
 !!! example "Sync"
-    Appetite: one six-week cycle. Rabbit hole: conflict resolution, patched
+    Budget: big batch, 6 scopes, 2 sessions each. Rabbit hole: conflict resolution, patched
     with "last write wins per field". No-go: offline edits on two devices at
     once.
 
@@ -40,13 +43,15 @@ next step starts in a **fresh thread** from it.
 
 ## Bet, with a circuit breaker
 
-- Ready pitches side by side: problem, appetite, open risks.
-- You decide. Not shipped by the appetite means it stops and goes back to
-  shaping. No backlog.
+- Several ready pitches? Side by side: problem, budget, open risks. Only
+  one? Accept its budget while shaping and skip the table.
+- The circuit breaker is a done check plus trip conditions: over budget, a
+  scope stuck after two sessions, or the usage cap spent. Tripped means it
+  goes back to shaping. No backlog, no dates.
 
 **Run** `/shape bet`
 
-<p class="out">Ends with: the bet, dated, in the tracker</p>
+<p class="out">Ends with: a Bet section in the pitch (budget, sequence, breaker)</p>
 </div>
 
 <div class="slide" markdown>
@@ -70,7 +75,7 @@ next step starts in a **fresh thread** from it.
 - `/to-tickets`, then one fresh thread per scope: `/implement` or `/tdd`.
 - One thin slice end to end first, then re-map the scopes you discovered.
 - Riskiest first. Commit per scope with the tracker ID. Never weaken a test.
-- `/shape hill` weekly.
+- `/shape hill` after each scope merges.
 
 <p class="out">Ends with: green suite and evidence per scope</p>
 </div>
@@ -118,6 +123,6 @@ next step starts in a **fresh thread** from it.
 ## Retro, harden, shape the next one
 
 - `/harden retro`: what went wrong, turned into guards.
-- Bugs from the cycle go through `/bug-hunt`.
-- Shape and bet the next cycle.
+- Bugs from the bet go through `/bug-hunt`.
+- Pick the next piece of work (and shape it only if it needs it).
 </div>

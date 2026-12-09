@@ -1,5 +1,44 @@
 # Changelog
 
+## v4.2.0 (2026-12-09)
+
+Shaping is optional, budgets are in scopes instead of weeks, and a new page
+on cutting the time work waits on you. Closes #10 and #11.
+
+- **Shape only if.** `/shape` now starts with a rule: shape when the
+  problem isn't pinned down, there are real alternatives, an unknown could
+  blow the budget, or someone else must agree. Otherwise skip to the spec
+  and write "Shaping skipped: <reason>"; `/workflow-audit` reports that as
+  skipped, not missing. With one candidate pitch and one decider, the bet
+  is accepted in the shaping session and `/shape bet` is skipped.
+- **Budget, not dates.** Appetite is now a budget: up to 3 scopes (small
+  batch) or 8 (big), 2 sessions per scope, and an optional usage cap. The
+  circuit breaker is a done check ("tested on my phone") plus trip
+  conditions (over budget, a scope stuck after two sessions, usage cap
+  spent). Plans are a sequence, riskiest first. Real lead times (parts,
+  fab, a device) are listed as dependencies with dates. Hill charts update
+  after each scope, not weekly. Small features and bug triage escalate on
+  sessions, PRs and areas instead of days.
+- **Bet section in the pitch.** `templates/pitch.md` has a `## Bet`
+  section, the record when there's no tracker yet (new-app phases 1 to 3).
+  `/shape bet` hands off to the track's next step: `/to-spec` for a big
+  feature, `/new-app architecture` for a new app.
+- **New-app fast path.** A software-only MVP of up to 3 scopes with no
+  rabbit holes skips phase 2 and runs phases 3 to 5 in one thread; each
+  phase still writes its file.
+- **[Working fast](docs/working-fast.md).** Five habits that cut waits on a
+  person, and Claude Code beyond the desktop app: auto mode, agent view and
+  background sessions, `claude -p`, `/goal`, cloud scheduled tasks, Remote
+  Control and PR auto-fix. The retro now asks where work waited on a
+  person.
+- Tracker template drops cycle length and cool-down.
+
+### Moving from v4.1
+
+Nothing breaks. Re-run `vendor-skills` in each repo with committed skills.
+Pitches and briefs with a time appetite still work; write new ones with a
+budget.
+
 ## v4.1.0 (2026-11-30)
 
 Docs are a step of every track, and a new audit checks that no phase was

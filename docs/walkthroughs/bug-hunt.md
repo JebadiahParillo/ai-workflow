@@ -32,7 +32,7 @@ explain · **Skill** [`/bug-hunt`](../../skills/bug-hunt/SKILL.md)
 | ---- | ---- | ---- |
 | Now | Data loss, safety, broken release, someone blocked | Fix today |
 | Normal | A real bug | Carry on |
-| Too big | Unclear fix or more than a couple of days | `/shape` it |
+| Too big | Unclear fix, or more than one PR or area | Big-feature track |
 | Needs info | Something's missing | Draft the question |
 </div>
 

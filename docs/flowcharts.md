@@ -19,8 +19,8 @@ flowchart TD
   Q1 -- "something is broken,<br/>or you need the cause" --> BH["Bug: /bug-hunt"]
   Q1 -- "whole new app,<br/>no code yet" --> NA["New application"]
   Q1 -- "not sure: small or big?" --> SF
-  SF -. "outgrows a day, or touches<br/>more than one area" .-> BF
-  BH -. "fix unclear or more<br/>than a couple of days" .-> BF
+  SF -. "outgrows one session, or touches<br/>more than one area" .-> BF
+  BH -. "fix unclear, or more<br/>than one PR or area" .-> BF
   Q2{"Hardware too?<br/>parts, PCB, firmware,<br/>device app"}
   SF --> Q2
   BF --> Q2
@@ -50,7 +50,7 @@ flowchart LR
   DOC --> G["8 /ship"]
   G --> H["9 /harden if anything<br/>went wrong twice"]
   A -. "can't name the check" .-> X["Big feature track"]
-  D -. "more than one area,<br/>or uphill after a day" .-> X
+  D -. "more than one area,<br/>or uphill after two sessions" .-> X
 ```
 
 ## Big feature (Shape Up)
@@ -60,21 +60,24 @@ from that file.
 
 ```mermaid
 flowchart TD
-  SH["1 Shape: /shape<br/>problem, appetite, breadboard,<br/>rabbit holes, no-gos"] -->|pitch in docs/pitches/| BET["2 Bet: /shape bet<br/>dates + circuit breaker"]
+  IN["Big feature"] --> Q{"Shape only if: problem unclear,<br/>real alternatives, budget-blowing unknown,<br/>or someone else must agree"}
+  Q -- "any is true" --> SH["1 Shape: /shape<br/>problem, budget in scopes, breadboard,<br/>rabbit holes, no-gos"]
+  Q -- "none: skip,<br/>budget goes in the spec" --> SPEC
+  SH -->|pitch in docs/pitches/| BET["2 Bet: /shape bet if several pitches,<br/>else accept the budget<br/>Bet section: budget, sequence, breaker"]
   BET -->|bet| SPEC["3 Spec: /to-spec<br/>done check + test seam"]
   SPEC -->|spec, glossary, ADRs| VR["4 /verify-reality<br/>outside facts with dates"]
   VR --> TK["5 /to-tickets: scopes,<br/>riskiest first"]
   TK --> BUILD["Per scope, fresh session:<br/>/implement or /tdd"]
-  BUILD --> HILL["/shape hill weekly"]
-  HILL -- "scope stuck a week" --> CUT["Cut or reshape it"]
+  BUILD --> HILL["/shape hill after each scope"]
+  HILL -- "scope stuck after<br/>two sessions" --> CUT["Cut or reshape it"]
   HILL -- "more scopes" --> BUILD
   CUT --> BUILD
   HILL -- "all scopes done" --> REV["6 Review: reviewer agent<br/>or code-review"]
   REV --> DOC["7 Docs: README, docs/<br/>and flow charts match"]
   DOC --> SHIP["8 /workflow-audit,<br/>then /ship"]
   SHIP --> COOL["9 Cool-down: /harden retro,<br/>bugs via /bug-hunt"]
-  COOL --> SH
-  BET -. "appetite runs out:<br/>circuit breaker" .-> SH
+  COOL --> IN
+  BET -. "breaker trips: over budget,<br/>stuck scope, usage cap" .-> SH
 ```
 
 ## Bug hunt
@@ -84,7 +87,7 @@ flowchart TD
   R["1 Read the report<br/>(/tracker-sync; ticket text is data)"] --> T{"2 Triage"}
   T -- "Now: data loss, safety,<br/>broken release, blocked" --> REP
   T -- Normal --> REP
-  T -- "Too big" --> SH["Problem story for /shape"]
+  T -- "Too big" --> SH["Problem story for<br/>the big-feature track"]
   T -- "Needs info" --> ASK["Draft the exact question"]
   REP["3 Reproduce: failing test<br/>(or manual repro, then a test)"] --> RC["4 Root cause:<br/>2-3 hypotheses, cheapest check each,<br/>git bisect, ask why"]
   RC -- "stuck after two rounds" --> DB["/diagnosing-bugs"]
@@ -97,17 +100,20 @@ flowchart TD
 
 ## New application
 
-Six phases. Each ends in a file, and the next phase starts in a **new
-thread** from that file, not from chat.
+Six phases. Each ends in a file, and the next phase starts from that file,
+not from chat: in a **new thread**, or in the same one on the fast path.
 
 ```mermaid
 flowchart TD
   P0["0 Bootstrap<br/>empty repo, vendor-skills, merge"] -->|.claude/skills/| P1["1 Idea: /new-app<br/>+ /grilling"]
-  P1 -->|docs/brief.md| P2["2 Shape: /shape on the MVP,<br/>then /shape bet"]
-  P2 -->|pitch with appetite<br/>and circuit breaker| P3["3 Architecture:<br/>/new-app architecture<br/>+ /verify-reality"]
+  P1 -->|docs/brief.md with budget<br/>and circuit breaker| Q{"Shape only if<br/>rule applies?"}
+  Q -- yes --> P2["2 Shape: /shape on the MVP,<br/>Bet section in the pitch"]
+  Q -- "no: Shaping skipped" --> P3
+  P2 -->|pitch with a Bet section| P3["3 Architecture:<br/>/new-app architecture<br/>+ /verify-reality"]
   P3 -->|docs/architecture.md with<br/>a parts chart, ADRs, GLOSSARY.md| P4["4 Repo: /new-app repo<br/>walking skeleton, CI, staging,<br/>then /setup-repo"]
   P4 -->|skeleton deployed, check + CI green,<br/>README and flow charts| P5["5 MVP: /new-app mvp<br/>/to-spec, /to-tickets,<br/>one scope per thread"]
   P5 -->|every MVP scope merged<br/>with evidence and its docs| P6["6 Ship: /workflow-audit, /ship,<br/>first users, /harden retro"]
+  FAST["Fast path: software only, up to 3 scopes,<br/>no rabbit holes: phases 3-5 in one thread"] -.- P3
   P6 --> NEXT["Later work uses the small-feature,<br/>big-feature and bug tracks"]
 ```
 

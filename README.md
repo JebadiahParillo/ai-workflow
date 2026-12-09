@@ -1,4 +1,4 @@
-# ai-workflow (v4.1)
+# ai-workflow (v4.2)
 
 A Claude Code plugin for taking work from idea to shipped, with one path for
 small features, one for big features, one for bugs, one for building a new
@@ -47,9 +47,9 @@ the [flow charts](docs/flowcharts.md).
 | What it is | Track | Roughly |
 | ---------- | ----- | ------- |
 | **Small feature**: about bug-fix size, one area, nothing existing changes | [small-feature](skills/start/tracks/small-feature.md) | One session: write it down, test first, build, check, review, docs, `/ship` |
-| **Big feature**: a structural change or a new capability | [big-feature](skills/start/tracks/big-feature.md) | `/shape`, `/shape bet`, spec, `/verify-reality`, build in scopes, review, docs, `/workflow-audit`, `/ship`, `/harden retro` |
+| **Big feature**: a structural change or a new capability | [big-feature](skills/start/tracks/big-feature.md) | `/shape` only if it isn't settled, budget in scopes, spec, `/verify-reality`, build in scopes, review, docs, `/workflow-audit`, `/ship`, `/harden retro` |
 | **Bug**, or hunting for a cause | [`/bug-hunt`](skills/bug-hunt/SKILL.md) | Reproduce, find the root cause, fix test-first, report, `/harden` |
-| **New application**: a whole new app from an idea, no code yet | [new-app](skills/start/tracks/new-app.md) | Empty repo with skills, `/new-app` brief, `/shape` the MVP, `/new-app architecture`, `/new-app repo` (walking skeleton, `/setup-repo`), `/new-app mvp` in scopes, `/workflow-audit`, `/ship` |
+| **New application**: a whole new app from an idea, no code yet | [new-app](skills/start/tracks/new-app.md) | Empty repo with skills, `/new-app` brief (budget in scopes), `/shape` the MVP if needed, `/new-app architecture`, `/new-app repo` (walking skeleton, `/setup-repo`), `/new-app mvp` in scopes, `/workflow-audit`, `/ship` |
 | **Hardware too** (adds to any track) | [`/hardware`](skills/hardware/SKILL.md) | Parts and CAD, PCB, firmware, or a device app; ends with a [bench check](skills/hardware/kinds/bench-check.md) |
 
 ## Skills
@@ -59,7 +59,7 @@ the [flow charts](docs/flowcharts.md).
 | `/start` | Pick the track for new work |
 | `/setup-repo` | Set up a repo once |
 | `/new-app` | New application: the brief, then `architecture`, `repo` and `mvp` phases |
-| `/shape` | Shape a big feature into a pitch; `/shape bet` to choose; `/shape hill` for progress |
+| `/shape` | Shape unsettled work into a pitch (with a rule for when to skip it); `/shape bet` to choose; `/shape hill` for progress |
 | `/bug-hunt` | Fix a bug or find its cause |
 | `/hardware` | Add hardware steps: parts, PCB, firmware, device apps, bench checks |
 | `/verify-reality` | Check outside facts (parts, sizes, versions, links) against sources |
@@ -89,6 +89,9 @@ with committed skills, the project's `/code-review`).
 - [Guardrails](docs/guardrails.md): review, security, unattended runs, and
   what to do when things go wrong.
 - [Token use](docs/tokens.md): how the plugin stays cheap, and habits that help.
+- [Working fast](docs/working-fast.md): cutting the time work waits on you,
+  and Claude Code beyond the desktop app (auto mode, background agents,
+  `claude -p`, scheduled tasks, Remote Control).
 - [Learning](docs/learning.md) and [sources](docs/sources.md).
 - [CHANGELOG](CHANGELOG.md), including moving from v2.
 

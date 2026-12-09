@@ -38,27 +38,32 @@ Skills load from the repo, so it comes before the idea work.
   enough.
 - One measurable sign of success. Constraints: budget, platforms, data,
   accounts, rules, money at risk.
-- MVP appetite: 2, 4 or 6 weeks. Non-goals.
+- MVP budget in scopes, the done check, any lead times. Non-goals.
 
 **Run** `/new-app`, then `/grilling`
 
 !!! example "Shelf"
     Job: "remember a book someone recommended, and find it when I'm in a
-    bookshop". Success: I add a book weekly for a month. Appetite: 2 weeks.
+    bookshop". Success: I add a book weekly for a month. Budget: 3 scopes;
+    done means it runs on my phone.
     Non-goal: social features.
 
 <p class="out">Ends with: docs/brief.md</p>
 </div>
 
 <div class="slide" markdown>
-<p class="eyebrow">Phase 2 · Shape · Opus high</p>
+<p class="eyebrow">Phase 2 · Shape (if needed) · Opus high</p>
 
-## Shape the MVP, then bet on it
+## Shape the MVP, or skip it
 
-- `/shape` from the brief: breadboard of the screens, rabbit holes, no-gos.
-- `/shape bet` sets the dates and the circuit breaker.
+- Shape only if `/shape`'s rule applies: alternatives that matter, an
+  unknown that could blow the budget, or someone else to agree.
+- Otherwise the brief's budget and breaker are the bet. A software-only MVP
+  of up to 3 scopes takes the **fast path**: phases 3 to 5 in one thread.
+- Shaping: breadboard of the screens, rabbit holes, no-gos, and a Bet
+  section in the pitch.
 
-<p class="out">Ends with: pitch in docs/pitches/, the bet in the tracker</p>
+<p class="out">Ends with: pitch with a Bet section, or "Shaping skipped" in the brief</p>
 </div>
 
 <div class="slide" markdown>
@@ -103,7 +108,7 @@ Skills load from the repo, so it comes before the idea work.
   not layers like "database".
 - One fresh thread per scope: `/implement` or `/tdd`. Each ends green,
   reviewed, with its docs and charts updated, and on staging.
-- `/shape hill` weekly. The circuit breaker holds.
+- `/shape hill` after each scope, if over 3. The circuit breaker holds.
 - Use it yourself before ship.
 
 **Run** `/new-app mvp`

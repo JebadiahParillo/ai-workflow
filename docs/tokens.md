@@ -29,4 +29,5 @@ The workflow is built so most tokens go to the work, not to instructions.
 - **Stable CLAUDE.md and skills,** so prompt caching keeps them cheap.
 - **`/compact keep the spec and test commands`** when a long session must
   continue; `/handoff` when it must move to a fresh one.
-- **Check `/usage` weekly** and cut whatever costs more than it earns.
+- **Check `/usage` after each bet** and cut whatever costs more than it earns.
+  A bet's usage cap, if it has one, is read from here.

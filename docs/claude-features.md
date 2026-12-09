@@ -28,6 +28,7 @@ Set these up once. Each line says where it fits; skip what you don't need.
 | Moment | Use |
 | ------ | --- |
 | Starting anything | `/start` in a new thread or session |
+| Less waiting on you: auto mode, background agents, `claude -p`, `/goal` | [Working fast](working-fast.md) |
 | Thinking an idea through away from the desk | The Claude mobile app (voice), then paste the summary into `/shape` |
 | A plan or spec others will read | A Claude Doc |
 | Boxes and arrows with others | A Whiteboard artifact |

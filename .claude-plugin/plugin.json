@@ -1,6 +1,6 @@
 {
   "name": "ai-workflow",
-  "version": "4.1.0",
+  "version": "4.2.0",
   "description": "Idea-to-shipped workflow for Claude Code: tracks for small features, big features, bugs and new applications, hardware steps, repo setup and a monthly self-update.",
   "author": {
     "name": "Jebadiah Parillo"
