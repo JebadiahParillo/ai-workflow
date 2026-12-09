@@ -47,6 +47,7 @@ permissions
 hooks
 remote-control
 fewer-permission-prompts
+auto-mode-setup
 plugin
 
 # Anthropic skills

@@ -5,7 +5,7 @@
 
 ## One session, one branch, one PR
 
-About the size of a bug fix: one area of the code, done in a day or less,
+About the size of a bug fix: one area of the code, one session,
 nothing existing changes. No Shape Up paperwork.
 
 **Running example:** add a CSV export button to the tasks page.
@@ -65,7 +65,7 @@ nothing existing changes. No Shape Up paperwork.
 - Watch the first minute. `Esc` when it drifts; `/clear` after two failed
   corrections.
 - **Escalate** if it touches more than one area, changes how something
-  existing works, or is still uphill after a day.
+  existing works, or is still uphill after two sessions.
 
 <p class="out">Ends with: green test</p>
 </div>

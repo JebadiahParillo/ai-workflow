@@ -57,7 +57,7 @@ and who signs off on the result.
 | Review noise drives over-engineering | "Skip style"; verify each finding first |
 | CLAUDE.md grows until lines get lost | 100-line budget; path rules; `/doctor` |
 | A small feature turns out big | Escalate at the build step, don't push on |
-| A big feature drags past its appetite | Circuit breaker; scope hammering; `/shape hill` |
+| A big feature runs past its budget | Circuit breaker (scopes, stuck sessions, usage cap); scope hammering; `/shape hill` |
 | A bug fix treats the symptom | `/bug-hunt` step 4: hypotheses, bisect, ask "why" |
 | Works in tests, fails on the board | Bench check on every hardware change |
 | Parallel agents collide | One worktree or thread per task |
