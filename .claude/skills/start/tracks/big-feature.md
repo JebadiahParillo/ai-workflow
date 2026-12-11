@@ -12,7 +12,7 @@ step ends in a file, so the next step starts in a
 | 2 Bet (if several candidates) | `/shape bet`; one candidate: accept the budget in the shaping session | Opus · medium | `## Bet` in the pitch: budget, sequence, circuit breaker |
 | 3 Spec | `/to-spec`; agree the **done check** and the test seam | Opus · high | Spec with out-of-scope list, GLOSSARY.md and ADRs merged |
 | 4 Check facts | `/verify-reality` | Haiku subagent · low | "Verified on" table in the spec |
-| 5 Build | `/to-tickets`, then per scope `/implement` or `/tdd`; `/shape hill` after each scope | Opus · medium (Sonnet for routine scopes) | Green suite and evidence per scope |
+| 5 Build | `/to-tickets` (label each scope `ready` once its done check is written, `local-ok` if a local model can build it), then `/run-scope` per scope; `/shape hill` after each scope | Opus writes the failing test, Sonnet or the local model builds | Green suite and evidence per scope |
 | 6 Review | `reviewer` agent or Matt's `code-review` skill; `/ultrareview` if risky | Opus · medium | Verified findings fixed test-first |
 | 7 Docs | Update README, `docs/` and the Mermaid flow charts the change touches (`/ship`'s docs step) | Sonnet · low | Docs and charts match, in the same PR |
 | 8 Ship | `/workflow-audit`, then `/ship` | Haiku · low | Audit clean, released to users, tracker items closed |

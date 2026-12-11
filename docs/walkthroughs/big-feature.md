@@ -68,11 +68,12 @@ next step starts in a **fresh thread** from it.
 </div>
 
 <div class="slide" markdown>
-<p class="eyebrow">Step 5 · Build · Opus medium, Sonnet routine</p>
+<p class="eyebrow">Step 5 · Build · Opus writes the test, Sonnet or a local model builds</p>
 
 ## Scopes, one piece first
 
-- `/to-tickets`, then one fresh thread per scope: `/implement` or `/tdd`.
+- `/to-tickets`, labelling scopes `ready` (and `local-ok` if a local model
+  can build them), then one fresh thread per scope: `/run-scope`.
 - One thin slice end to end first, then re-map the scopes you discovered.
 - Riskiest first. Commit per scope with the tracker ID. Never weaken a test.
 - `/shape hill` after each scope merges.

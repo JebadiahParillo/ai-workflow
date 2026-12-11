@@ -1,4 +1,4 @@
-# ai-workflow (v4.2)
+# ai-workflow (v4.3)
 
 A Claude Code plugin for taking work from idea to shipped, with one path for
 small features, one for big features, one for bugs, one for building a new
@@ -68,6 +68,7 @@ the [flow charts](docs/flowcharts.md).
 | `/harden` | Turn a mistake into a guard; `/harden retro` after a big feature |
 | `/tracker-sync` | Read and write GitHub Issues, YouTrack, Basecamp or another tracker |
 | `/workflow-audit` | Check a repo against its track: each phase's evidence done, missing or not yet due |
+| `/run-scope` | Take one ready scope to an open PR, built by Sonnet or a local model |
 | `/unattended-run` | Pre-flight before anything runs while you're away |
 | `/workflow-update` | Monthly: research what's new and open a PR to this repo |
 
@@ -88,6 +89,12 @@ with committed skills, the project's `/code-review`).
   hooks, plugins, scheduled tasks, and when to use each.
 - [Guardrails](docs/guardrails.md): review, security, unattended runs, and
   what to do when things go wrong.
+- [Planning by priority and usage](docs/planning.md): one Now/Next/Parked
+  list, usage as the budget, no time estimates.
+- [Local model](docs/local-model.md): build `local-ok` scopes on your own
+  GPU while Claude plans and reviews.
+- [Routines](docs/routines.md): the nightly scope run, the daily "what needs
+  you" digest, and re-vendoring skills after a release.
 - [Token use](docs/tokens.md): how the plugin stays cheap, and habits that help.
 - [Working fast](docs/working-fast.md): cutting the time work waits on you,
   and Claude Code beyond the desktop app (auto mode, background agents,

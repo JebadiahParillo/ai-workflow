@@ -20,14 +20,22 @@ The workflow is built so most tokens go to the work, not to instructions.
 - **One thread or session per piece of work.** `/clear` between unrelated
   tasks. Each step of a big feature ends in a file, so the next step starts
   fresh from it.
-- **Pick the model for the step.** Opus decides (shaping, specs, hard bugs),
-  Sonnet builds routine scopes and small features, Haiku fetches and runs
-  checklists. Medium effort by default.
+- **The model is picked for you where it can be.** User-run skills set
+  `model` and `effort` in their frontmatter: `/shape` and `/run-scope` on
+  Opus, `/setup-repo` and `/workflow-update` on Sonnet, `/ship` and
+  `/workflow-audit` on Haiku. Small features and bugs start on `opusplan`
+  (Opus while planning, Sonnet while building). `/run-scope` hands building
+  to Sonnet or, for `local-ok` scopes, to a [local model](local-model.md).
+  Set `CLAUDE_CODE_SUBAGENT_MODEL=sonnet` so subagents don't run on Opus,
+  and `--fallback-model sonnet,haiku` (or `fallbackModel` in settings) for
+  overloads. No setting picks a model by how hard a task is; the track
+  does that.
 - **Quiet commands.** `scripts/check` prints only failures and a summary.
 - **Read slices.** Grep first, then read the lines you need.
 - **Text, not screenshots,** for web pages.
 - **Stable CLAUDE.md and skills,** so prompt caching keeps them cheap.
 - **`/compact keep the spec and test commands`** when a long session must
   continue; `/handoff` when it must move to a fresh one.
-- **Check `/usage` after each bet** and cut whatever costs more than it earns.
-  A bet's usage cap, if it has one, is read from here.
+- **Usage is the budget.** `/run-scope` records `/usage` before and after
+  each scope in the PR; plan the week by it ([Planning](planning.md)). Cut
+  whatever costs more than it earns.

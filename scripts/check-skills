@@ -11,6 +11,9 @@ Fails when:
   this repo's skills nor listed in scripts/known-commands.txt
 - a JSON template doesn't parse, or a shell template has a syntax error
 - a script has CRLF line endings
+- a budget, appetite or circuit breaker is set in hours, days, weeks or
+  months (budgets are scopes, sessions and usage), or the vendored rules file
+  lost its no-estimates rule
 Prints only problems, then a one-line summary.
 """
 import json
@@ -100,6 +103,21 @@ for sh in [*(ROOT / "skills").glob("*/templates/*.sh"), ROOT / "scripts" / "chec
     r = subprocess.run(["bash", "-n", str(sh)], capture_output=True, text=True)
     if r.returncode != 0:
         problems.append(f"{sh.relative_to(ROOT)}: shell syntax error: {r.stderr.strip()}")
+
+# Budgets are scopes, sessions and usage, never time (v4.2, v4.3). Old
+# release notes and source lists may quote the time-based originals.
+time_budget = re.compile(r"(?i)\b(budget|appetite|circuit breaker)\b[^.\n]{0,60}?"
+                         r"\b\d+(\.\d+)?[ -]?(hours?|days?|weeks?|months?)\b")
+for doc in sorted(set(docs + sorted((ROOT / "skills").glob("*/templates/**/*")))):
+    if doc.is_dir() or doc.name == "CHANGELOG.md" or doc.relative_to(ROOT).as_posix() in (
+            "docs/sources.md", "docs/learning.md"):
+        continue
+    for n, line in enumerate(doc.read_text().splitlines(), 1):
+        if time_budget.search(line):
+            problems.append(f"{doc.relative_to(ROOT)}:{n}: budget in time; use scopes, sessions or usage")
+rules = ROOT / "skills" / "setup-repo" / "templates" / "rules" / "ai-workflow.md"
+if not rules.exists() or "No time estimates" not in rules.read_text():
+    problems.append(f"{rules.relative_to(ROOT)}: missing, or lacks the 'No time estimates' rule")
 
 # Windows checkouts with core.autocrlf can turn LF into CRLF, which breaks bash
 # and shebangs. .gitattributes forces LF; this catches a checkout made before it.

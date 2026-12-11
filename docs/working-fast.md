@@ -38,7 +38,7 @@ The desktop app is fine for talking. These run work without you watching.
 | ---- | --- | ----- |
 | No approval prompts for routine work | **Auto mode** (`Shift+Tab`, the desktop mode selector, or `claude --permission-mode auto`) | A classifier blocks force pushes, production deploys, `curl \| bash` and the like. Trusted hosts and repos go in `autoMode` in `~/.claude/settings.json` (keep `"$defaults"`); `/auto-mode-setup` drafts it. Hard rules still belong in deny rules. |
 | Fewer prompts in manual mode | `/fewer-permission-prompts` | Adds the read-only commands you keep approving to the allowlist. |
-| Several pieces of work at once | `claude agents` (agent view), or `claude --bg "<prompt>"` | Each background session gets its own worktree. Peek and reply with `Space`; sessions keep running after you close the terminal. |
+| Several pieces of work at once | `claude agents` (agent view), or `claude --bg "<prompt>"` | Each background session gets its own worktree. Peek and reply with `Space`; sessions keep running after you close the terminal. Keep it to one per Now item ([Planning](planning.md)), or you lose track. |
 | A one-off scripted run | `claude -p "<prompt>"` with `--allowedTools`, `--permission-mode dontAsk` or `auto`, `--max-turns` | For loops over files, git hooks and CI. Try three items first. |
 | Keep going until a check passes | `/goal <condition>` | A separate model checks the condition after each turn. Best for long or unattended runs. |
 | Something on a timer or a GitHub event, laptop closed | `/schedule` (cloud scheduled tasks, formerly routines), or claude.ai/code/routines | Schedule, API or GitHub-event triggers. Protect `main` with a branch rule first. |
@@ -46,7 +46,9 @@ The desktop app is fine for talking. These run work without you watching.
 | Steer a local session from your phone | `/remote-control`, then the Claude mobile app | Builds and tools stay on your machine. |
 | Fix CI and review comments on a PR while you're away | Cloud session PR auto-fix, or Claude in GitHub Actions (`@claude` on an issue or PR) | Reviews and merges still come back to you. |
 
-Before anything runs unwatched, run `/unattended-run`: a done condition, a
+For one scope from tracker item to open PR, use `/run-scope`; the
+[nightly routine](routines.md) runs it for you. Before anything runs
+unwatched, run `/unattended-run`: a done condition, a
 self-check, scoped access, a cap, and a person signing off at the end.
 
 ## Where you still matter
