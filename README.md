@@ -1,4 +1,4 @@
-# ai-workflow (v4.1)
+# ai-workflow (v4.2)
 
 A Claude Code plugin for taking work from idea to shipped, with one path for
 small features, one for big features, one for bugs, one for building a new
@@ -70,6 +70,7 @@ the [flow charts](docs/flowcharts.md).
 | `/workflow-audit` | Check a repo against its track: each phase's evidence done, missing or not yet due |
 | `/unattended-run` | Pre-flight before anything runs while you're away |
 | `/workflow-update` | Monthly: research what's new and open a PR to this repo |
+| `/chat-detox-daily` | Desktop app: archive idle Code sessions, group and rename the rest, flag stale project pages, and get a short brief. Dry run by default |
 
 From Matt Pocock's skills the tracks use `/tdd`, `/to-spec`, `/to-tickets`,
 `/implement`, `/grill-with-docs`, `/prototype`, `/diagnosing-bugs` and his

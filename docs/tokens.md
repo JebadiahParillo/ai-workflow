@@ -8,7 +8,7 @@ The workflow is built so most tokens go to the work, not to instructions.
   context all the time, so each is one or two lines. `scripts/check` fails
   any description over 250 characters.
 - **User-run skills hide their description.** `setup-repo`, `shape`,
-  `new-app`, `ship` and `workflow-update` set `disable-model-invocation: true`; they cost
+  `new-app`, `ship`, `workflow-audit`, `workflow-update` and `chat-detox-daily` set `disable-model-invocation: true`; they cost
   nothing until you type them.
 - **Detail loads on demand.** `/start` reads one track page, `/hardware` one
   page per kind, `/shape` and `/new-app` one page per mode. The rest stays on disk.

@@ -1,5 +1,27 @@
 # Changelog
 
+## v4.2.0 (2026-12-07)
+
+Housekeeping for the Claude desktop app's Code tab.
+
+- **`/chat-detox-daily`** (user-run). Archives idle Code sessions (only when
+  the PR is closed, no work is open and the worktree is clean), groups and
+  renames the rest as `PR#<n> - <work done>`, logs every change so it can be
+  undone, and ends with a short brief: what to pick up, what needs your OK,
+  and three tips from your own sessions. Dry run by default; nothing changes
+  without a yes. Optional: point it at a notes repo with project state pages
+  and it flags pages that fell behind the sessions (read-only).
+- `/harden retro` can read the detox log's sessions-per-PR counts.
+- [Claude features](docs/claude-features.md) gains a row for a cluttered
+  sidebar. [Token use](docs/tokens.md) lists `workflow-audit`, which was
+  missing, with the other user-run skills.
+- Docs: no flow chart change; the skill isn't part of a track.
+
+### Moving from v4.1
+
+Nothing breaks. Update the plugin. The skill only works in the desktop
+app's Code tab.
+
 ## v4.1.0 (2026-11-30)
 
 Docs are a step of every track, and a new audit checks that no phase was

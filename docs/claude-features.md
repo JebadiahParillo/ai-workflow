@@ -38,6 +38,7 @@ Set these up once. Each line says where it fits; skip what you don't need.
 | Parallel scopes | One thread or worktree (`claude -w name`) each |
 | One mechanical change across many files | `/batch` |
 | Recurring jobs (monthly `/workflow-update`, nightly checks) | A scheduled task (`/schedule` in Claude Code, or a scheduled task in the app). Run `/unattended-run` first. |
+| Code tab sidebar full of old sessions | `/chat-detox-daily` (dry run, then approve), daily as a scheduled task; turn on auto-archive when a PR merges for the rest |
 | Learning an unfamiliar library | The Learning or Explanatory output style |
 | Seeing what costs tokens | `/usage` (by skill, subagent, plugin and connector) and `/context` |
 | After a model upgrade | `/doctor`, then trim CLAUDE.md and skills the new model doesn't need |

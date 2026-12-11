@@ -2,7 +2,9 @@
 
 Run on Sonnet at low effort, in a fresh session. Inputs: the pitch and spec,
 review findings, hill chart snapshots, `git log` for the work, bugs filed
-against it, and `/usage` for the period. Don't read the code.
+against it, and `/usage` for the period. If you use `/chat-detox-daily`, its
+log's `STATS` lines give sessions per PR: a PR that needed far more sessions
+than its scope is a slip worth explaining. Don't read the code.
 
 1. Answer in at most seven lines:
    - What slipped, and its cause.
