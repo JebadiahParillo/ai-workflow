@@ -3,7 +3,10 @@
 About the size of a bug fix: one area of the code, existing behaviour
 unchanged. One session, one branch, one PR. No shaping.
 
-**Model:** Sonnet at medium effort (Opus if the code is unfamiliar).
+**Model:** `opusplan` at medium effort: Opus while you plan (`Shift+Tab` to
+plan mode), Sonnet once it builds. Sonnet alone if the change is obvious.
+**Local:** a scope labelled `local-ok` can be built by a local model with
+`/run-scope` (see [Local model](https://jebadiahparillo.github.io/ai-workflow/docs/local-model/)).
 **Tokens:** one session, no subagents, no Shape Up paperwork.
 
 1. **Write it down (5 lines).** In the tracker item or the PR description:

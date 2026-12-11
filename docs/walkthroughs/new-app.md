@@ -106,7 +106,7 @@ Skills load from the repo, so it comes before the idea work.
 
 - `/to-spec` from the pitch, `/to-tickets` into scopes like "add a book",
   not layers like "database".
-- One fresh thread per scope: `/implement` or `/tdd`. Each ends green,
+- One fresh thread per scope: `/run-scope`, one at a time. Each ends green,
   reviewed, with its docs and charts updated, and on staging.
 - `/shape hill` after each scope, if over 3. The circuit breaker holds.
 - Use it yourself before ship.

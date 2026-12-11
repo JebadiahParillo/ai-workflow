@@ -9,8 +9,8 @@ A bug from a ticket or a report, or a hunt for why something happens.
 
 **Running example:** YT-123, "the app freezes on reconnect".
 
-**Model** Sonnet · medium for a clear bug; Opus · high for one you can't
-explain · **Skill** [`/bug-hunt`](../../skills/bug-hunt/SKILL.md)
+**Model** `opusplan` · medium for a clear bug; Opus · high for one you
+can't explain · **Skill** [`/bug-hunt`](../../skills/bug-hunt/SKILL.md)
 </div>
 
 <div class="slide" markdown>

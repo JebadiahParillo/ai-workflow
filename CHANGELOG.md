@@ -1,5 +1,40 @@
 # Changelog
 
+## v4.3.0 (2026-12-11)
+
+Plan by priority and usage instead of time, let the workflow pick models,
+and run one scope from tracker item to PR on its own, optionally on a local
+model.
+
+- **No time estimates.** A new always-on rules file,
+  `.claude/rules/ai-workflow.md`, written into each repo by `vendor-skills`:
+  no durations anywhere, usage is the budget, model by step, work only on
+  Now items. `scripts/check` fails any budget, appetite or circuit breaker
+  set in hours, days, weeks or months.
+- **[Planning by priority and usage](docs/planning.md).** One
+  Now/Next/Parked list with at most two Now items, the week's `/usage` split
+  between them, and a restart from the top of Now when the limit resets.
+- **`/run-scope`.** Takes the next `ready` scope to an open PR: checks
+  usage, Opus writes and commits the failing test, Sonnet builds (or a local
+  model, for `local-ok` scopes, with Sonnet as the fallback after two red
+  runs), verifies the test wasn't touched, and records built-by, attempts
+  and usage in the PR. It never merges. The big-feature and new-app build
+  steps use it, one scope at a time.
+- **Models picked for you.** `model` and `effort` in the frontmatter of
+  the user-run skills (`/shape` Opus, `/ship` and `/workflow-audit` Haiku,
+  `/setup-repo` and `/workflow-update` Sonnet); small features and bugs
+  start on `opusplan`.
+- **[Local model](docs/local-model.md).** What to label `local-ok`, which
+  models fit a 16 GB card with Claude Code's 64K context, and the Ollama
+  setup on Windows.
+- **[Routines](docs/routines.md).** A nightly scope run, a daily "what
+  needs you" digest, and re-vendoring the skills after each release.
+- `/unattended-run` asks for a usage cap. The new-app MVP step builds one
+  scope at a time instead of in parallel threads.
+
+To update a repo: re-run `vendor-skills` and commit; it now also writes
+`.claude/rules/ai-workflow.md`.
+
 ## v4.2.0 (2026-12-09)
 
 Shaping is optional, budgets are in scopes instead of weeks, and a new page

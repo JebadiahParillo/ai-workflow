@@ -36,3 +36,13 @@ dated section here each month.
 | Bundling Matt Pocock's skills is allowed with credit | [mattpocock/skills LICENSE](https://github.com/mattpocock/skills/blob/main/LICENSE) (MIT) and its `.claude-plugin/marketplace.json` (marketplace `mattpocock`, plugin `mattpocock-skills`) |
 | Cloud sessions don't load plugins from your machine or from the repo's `.claude/settings.json` (`extraKnownMarketplaces` needs the trust dialog) | [Plugin loading](https://code.claude.com/docs/en/plugins/loading), [Install plugins](https://code.claude.com/docs/en/discover-plugins) |
 | Short descriptions; `disable-model-invocation` keeps a skill's description out of context; supporting files load on demand | [Skills reference](https://code.claude.com/docs/en/skills) |
+
+## v4.3 (checked 2026-12-11)
+
+| Change | Source |
+| ------ | ------ |
+| Skills and subagents set `model` and `effort` in frontmatter; `opusplan`; `CLAUDE_CODE_SUBAGENT_MODEL`; `--fallback-model`; no difficulty-based routing | [Model configuration](https://code.claude.com/docs/en/model-config) |
+| Claude Code on a local model through Ollama (`ollama launch claude`, `ANTHROPIC_BASE_URL`), tool calling and 64K context needed | [Ollama: Claude Code](https://docs.ollama.com/integrations/claude-code) |
+| Mixture-of-experts models (Qwen 3.6 35B-A3B) fit 16 GB with 64K context; dense 27B models don't | [betterclaw.io, 2026-11-13](https://www.betterclaw.io/blog/best-local-llm-16gb-vram-32gb-ram), [llamabuilds.ai RX 9070 XT, 2026-10-14](https://www.llamabuilds.ai/gpus/rx-9070-xt/best-models) |
+| Local models do well on single-file edits, tests and boilerplate, badly on long multi-file agent runs | [bishalkshah.com.np, 2026-10-20](https://bishalkshah.com.np/blog/best-local-llm-for-coding) |
+| Dates set at bets were overridden or expired unnoticed; 7 projects active on one day; usage never recorded | Jeb's ai-brain State pages and project logs, 2026-11-30 to 2026-12-10 |

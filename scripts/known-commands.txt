@@ -35,6 +35,7 @@ batch
 verify
 ultrareview
 usage
+status
 clear
 compact
 rewind

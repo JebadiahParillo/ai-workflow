@@ -67,7 +67,7 @@ flowchart TD
   BET -->|bet| SPEC["3 Spec: /to-spec<br/>done check + test seam"]
   SPEC -->|spec, glossary, ADRs| VR["4 /verify-reality<br/>outside facts with dates"]
   VR --> TK["5 /to-tickets: scopes,<br/>riskiest first"]
-  TK --> BUILD["Per scope, fresh session:<br/>/implement or /tdd"]
+  TK --> BUILD["Per scope, fresh session:<br/>/run-scope (Sonnet, or local<br/>model if labelled local-ok)"]
   BUILD --> HILL["/shape hill after each scope"]
   HILL -- "scope stuck after<br/>two sessions" --> CUT["Cut or reshape it"]
   HILL -- "more scopes" --> BUILD
@@ -111,7 +111,7 @@ flowchart TD
   Q -- "no: Shaping skipped" --> P3
   P2 -->|pitch with a Bet section| P3["3 Architecture:<br/>/new-app architecture<br/>+ /verify-reality"]
   P3 -->|docs/architecture.md with<br/>a parts chart, ADRs, GLOSSARY.md| P4["4 Repo: /new-app repo<br/>walking skeleton, CI, staging,<br/>then /setup-repo"]
-  P4 -->|skeleton deployed, check + CI green,<br/>README and flow charts| P5["5 MVP: /new-app mvp<br/>/to-spec, /to-tickets,<br/>one scope per thread"]
+  P4 -->|skeleton deployed, check + CI green,<br/>README and flow charts| P5["5 MVP: /new-app mvp<br/>/to-spec, /to-tickets,<br/>/run-scope one scope at a time"]
   P5 -->|every MVP scope merged<br/>with evidence and its docs| P6["6 Ship: /workflow-audit, /ship,<br/>first users, /harden retro"]
   FAST["Fast path: software only, up to 3 scopes,<br/>no rabbit holes: phases 3-5 in one thread"] -.- P3
   P6 --> NEXT["Later work uses the small-feature,<br/>big-feature and bug tracks"]
@@ -167,10 +167,30 @@ flowchart LR
   PL -->|/setup-repo, once per repo| VS["vendor-skills"]
   WF -->|vendor-skills fetches latest| VS
   MP["Matt Pocock's skills"] --> VS
-  VS --> RS["Your repo's .claude/skills/<br/>+ VENDORED.md"]
+  VS --> RS["Your repo's .claude/skills/<br/>+ VENDORED.md<br/>+ .claude/rules/ai-workflow.md"]
   RS --> TH["Every session in the repo:<br/>project threads, cloud sessions,<br/>teammates without the plugin"]
   UP["/workflow-update, monthly:<br/>research, test claims, PR"] --> WF
-  WF -. "new release:<br/>re-run vendor-skills, PR" .-> VS
+  WF -. "new release: the re-vendor<br/>routine opens a PR per repo" .-> VS
+```
+
+## Running a scope
+
+`/run-scope` takes one ready scope to an open PR and stops there.
+
+```mermaid
+flowchart TD
+  PICK["Next tracker item labelled ready<br/>(or /run-scope id)"] --> USE{"/usage: cap<br/>or weekly share spent?"}
+  USE -- yes --> STOP["Stop and say where things stand"]
+  USE -- no --> TEST["Opus writes the failing test,<br/>commits it on the branch"]
+  TEST --> L{"Labelled local-ok and<br/>local model running?"}
+  L -- yes --> LOC["Local model builds<br/>(up to 2 runs)"]
+  L -- no --> SON["Sonnet builds"]
+  LOC -- "still red" --> SON
+  LOC --> VER
+  SON --> VER["Verify: check green, test unchanged,<br/>reviewer finds no gap"]
+  SON -- "stuck after 2 tries" --> STOP
+  VER --> PR["/ship opens the PR:<br/>built by, attempts, usage"]
+  PR --> WAIT["Stop. Merge is yours;<br/>next scope in a fresh session"]
 ```
 
 ## The `/ship` gate

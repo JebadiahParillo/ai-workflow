@@ -10,7 +10,7 @@ nothing existing changes. No Shape Up paperwork.
 
 **Running example:** add a CSV export button to the tasks page.
 
-**Model** Sonnet · medium (Opus if the code is unfamiliar) · **Track page**
+**Model** `opusplan` · medium (Sonnet alone if the change is obvious) · **Track page**
 [small-feature.md](../../skills/start/tracks/small-feature.md)
 </div>
 
