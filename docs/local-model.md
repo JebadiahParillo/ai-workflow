@@ -40,10 +40,13 @@ Measure on your own card: published speeds come from other GPUs.
    check that `ollama ps` shows the model on the GPU once it's loaded. If it
    says CPU, use LM Studio or llama.cpp with the Vulkan backend instead;
    both serve the same kind of local endpoint.
-2. Set the context to 64K: add the user environment variable
-   `OLLAMA_CONTEXT_LENGTH=65536`, then restart Ollama. Ollama uses a much
-   smaller default on cards under 24 GB, and Claude Code fails in odd ways
-   without the bigger context.
+2. Set the context to 64K. In the Ollama app's settings, set the context
+   length to 64k. The tray app ignores the `OLLAMA_CONTEXT_LENGTH`
+   environment variable: on 2026-12-13 the pilot loaded at 4096 tokens until
+   the app was swapped for `ollama serve` with `OLLAMA_CONTEXT_LENGTH=65536`
+   set. Either way works. Check that `ollama ps` shows a context of 65536.
+   Ollama uses a much smaller default on cards under 24 GB, and Claude Code
+   fails in odd ways without the bigger context.
 3. Pull the model, for example:
 
    ```
@@ -60,6 +63,23 @@ Measure on your own card: published speeds come from other GPUs.
    small change and run `scripts/check`.
 5. Write the model name in each repo's `CLAUDE.md` under Commands, as
    `Local model: <name>`, so `/run-scope` uses it.
+
+## Pilot result (2026-12-13)
+
+This was one `local-ok` scope in ai-brain (Resume shows usage lines),
+[ai-brain #104](https://github.com/JebadiahParillo/ai-brain/pull/104).
+
+- **Setup:** RX 9070 XT 16 GB with 32 GB RAM, Ollama 0.40.19 and Qwen 3.6
+  35B-A3B `UD-IQ3_XXS`.
+- **Load:** 14 GB, 100% on the GPU at 64K context.
+- **Speed:** about 157 tokens/s generating and 117 tokens/s reading the
+  prompt.
+- **Result:** it passed on its first run with a 9-line change, touched no
+  tests, and stayed within the allowed commands.
+
+Claude Code warns that it doesn't know the model, so it assumes a 200K
+window. That's harmless. The local model's commits have no Co-Authored-By
+line.
 
 ## Things to know
 
