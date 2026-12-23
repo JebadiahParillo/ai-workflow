@@ -22,6 +22,11 @@ way every time, and each run makes the next one better.
 - `/start` and the tracks still work by hand and point to `/flow`.
 
 To update a repo: re-run `vendor-skills` and commit.
+## Unreleased
+
+- **`/research-to-issues`.** Researches similar products, builds a parity matrix
+  and files individual enhancement issues under one summary issue, for
+  general and niche audiences, with generic searches and no time estimates.
 
 ## v4.4.0 (2026-12-23)
 
@@ -41,6 +46,7 @@ so a fresh thread can pick the project back up.
   its repo; `vendor-skills` doesn't copy them.
 
 To update a repo: re-run `vendor-skills` and commit.
+
 
 ## v4.3.0 (2026-12-11)
 

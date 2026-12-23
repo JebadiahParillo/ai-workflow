@@ -66,6 +66,7 @@ the [flow charts](docs/flowcharts.md).
 | `/bug-hunt` | Fix a bug or find its cause |
 | `/hardware` | Add hardware steps: parts, PCB, firmware, device apps, bench checks |
 | `/verify-reality` | Check outside facts (parts, sizes, versions, links) against sources |
+| `/research-to-issues` | Research similar products and file pickable enhancement issues under one summary |
 | `/visual-refine` | Turn a sketch, photo or screenshot into a clean visual |
 | `/ship` | Gate before a PR or release, including docs and flow charts that no longer match |
 | `/harden` | Turn a mistake into a guard; `/harden retro` after a big feature |
