@@ -6,6 +6,26 @@
   and files individual enhancement issues under one summary issue, for
   general and niche audiences, with generic searches and no time estimates.
 
+## v4.4.0 (2026-12-23)
+
+An optional AI brain: a private notes repo that keeps each project's state,
+so a fresh thread can pick the project back up.
+
+- **[Using an AI brain](docs/ai-brain.md).** What a brain needs to offer
+  (resume, checkpoint, capture), how to connect it to a Claude project or
+  a local session, where it fits in each track, and how to build your own
+  on the new-application track.
+- **`/start`** offers to resume from the brain when one is checked out
+  and tracks the project.
+- **Every track** has one line on when to offer a checkpoint: each step's
+  or phase's thread for big features and new apps, the PR for small
+  features and bugs.
+- No brain, no change: both are skipped. The brain's own skills stay in
+  its repo; `vendor-skills` doesn't copy them.
+
+To update a repo: re-run `vendor-skills` and commit.
+
+
 ## v4.3.0 (2026-12-11)
 
 Plan by priority and usage instead of time, let the workflow pick models,

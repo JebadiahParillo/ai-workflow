@@ -156,6 +156,9 @@ sequenceDiagram
   T->>GH: branch, commits, PR
   T-->>You: PR link and checklist in the thread
   You->>GH: review and merge
+  opt An AI brain repo is added to the project
+    T->>T: resume at the start, checkpoint at the end
+  end
   Note over Chat,T: Big features and new apps: one thread<br/>per phase or scope, each starting<br/>from the file the last one wrote
 ```
 

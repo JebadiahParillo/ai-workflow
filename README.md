@@ -1,4 +1,4 @@
-# ai-workflow (v4.3)
+# ai-workflow (v4.4)
 
 A Claude Code plugin for taking work from idea to shipped, with one path for
 small features, one for big features, one for bugs, one for building a new
@@ -96,6 +96,9 @@ with committed skills, the project's `/code-review`).
   GPU while Claude plans and reviews.
 - [Routines](docs/routines.md): the nightly scope run, the daily "what needs
   you" digest, and re-vendoring skills after a release.
+- [Using an AI brain](docs/ai-brain.md) (optional): resume a project from
+  a private notes repo when a thread starts, and checkpoint it when the
+  thread ends.
 - [Token use](docs/tokens.md): how the plugin stays cheap, and habits that help.
 - [Working fast](docs/working-fast.md): cutting the time work waits on you,
   and Claude Code beyond the desktop app (auto mode, background agents,
