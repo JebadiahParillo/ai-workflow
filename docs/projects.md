@@ -62,6 +62,9 @@ decisions and preferences ("small = bug-sized", "no test rig"). Repo facts
 (commands, gotchas) belong in CLAUDE.md, so they work outside the project
 too.
 
+To keep each project's state across projects and threads, add an AI brain
+repo as well (optional): see [Using an AI brain](ai-brain.md).
+
 ## Start a new application in its own project
 
 For a whole new app, give it its own Claude project and repo, then follow

@@ -3,7 +3,7 @@
 Copied by ai-workflow's `vendor-skills` on 2026-12-11. Don't edit these
 folders; re-run the script to update them. Other skills here are yours.
 
-From ai-workflow v4.3.0 (https://github.com/JebadiahParillo/ai-workflow), MIT:
+From ai-workflow v4.4.0 (https://github.com/JebadiahParillo/ai-workflow), MIT:
 - `bug-hunt`
 - `harden`
 - `hardware`
