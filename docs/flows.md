@@ -1,0 +1,75 @@
+# Flows: one request, the whole track
+
+Type `feature:`, `bug:` or `project:` and what you want. The
+[`flow`](../skills/flow/SKILL.md) skill runs the matching track from start
+to finish: it calls each skill itself, keeps going between steps, and
+stops only where you're needed. You never type the next skill.
+
+```mermaid
+flowchart TD
+  M["feature: / bug: / project:"] --> R["Resume from the brain<br/>read last lessons"]
+  R --> K{"Which flow?"}
+  K -- feature --> F["Size, write it down"]
+  F -- big --> P(["Stop: plan"])
+  F -- small --> B
+  P --> B["Each scope: failing test, build,<br/>check, review, docs, PR"]
+  K -- bug --> T["Triage, reproduce,<br/>root cause, fix test-first"]
+  T --> B2["Check, review, docs, PR"]
+  K -- project --> Q(["Stop: brief questions"])
+  Q --> A(["Stop: bet and architecture"])
+  A --> S["Skeleton, then each MVP scope<br/>runs the feature flow"]
+  B --> MG(["Stop: merge"])
+  B2 --> MG
+  S --> MG
+  MG --> H{"Machine or site?"}
+  H -- yes --> BF(["Stop: bench or field"])
+  H -- no --> D["Deploy steps, checkpoint"]
+  BF --> D
+  D --> RT["Retro: 3 lines"]
+  RT -. "same lesson twice" .-> PR["PR to ai-workflow"]
+```
+
+## Where it stops
+
+| Stop | When |
+| ---- | ---- |
+| Plan | Big feature; a new project's bet and architecture, with every money, account and public step listed up front |
+| Questions | A new project's brief, or a bug that needs info: all questions in one batch |
+| Merge | Every PR, unless the repo merges itself |
+| Safety | Code that moves machines or guards people |
+| Bench or field | A change only real hardware or a site can prove |
+| Release or ship | Tags, installers, deploys to users, public posts |
+
+Everything else runs: sizing, spec, tests, builds, review, docs, the PR,
+and checkpoints. Anything not reversible is a stop even if the table
+misses it.
+
+## Many items at once
+
+A research report with fifty ideas, or a pile of field reports, goes
+through [intake](../skills/flow/intake.md) first: one tracker item drafted
+for each, one reply from you to keep or drop them, and each kept item runs
+its own flow when you start it.
+
+## It gets better each run
+
+Every run ends with a three-line [retro](../skills/flow/retro.md): where it
+stopped, what broke, and one lesson with a short tag. A lesson seen twice
+becomes a PR to this repo for you to merge. Course or article notes go in
+the same log, tried on the next run and kept only if they helped.
+
+With an [AI brain](ai-brain.md), the log is `claude/flows/runs.md` and
+each stop and PR checkpoints the project by itself. Without one, the log
+is `docs/flow-runs.md` in the repo.
+
+## When a session ends mid-flow
+
+Waiting on a merge with nothing to wake the session: it checkpoints and
+leaves one line to send later, `/flow resume <project>`, which picks up at
+the next step.
+
+## The tracks are still the source
+
+The flow orders the [tracks](../skills/start/tracks/) and the skills; it
+doesn't replace them. `/start` and the separate skills still work when you
+want to run one step by hand.

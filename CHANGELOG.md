@@ -1,5 +1,27 @@
 # Changelog
 
+## v5.0.0 (2026-12-23)
+
+Flows: one request runs a whole feature, bug fix or new project, the same
+way every time, and each run makes the next one better.
+
+- **[`/flow`](skills/flow/SKILL.md)**, started by `feature:`, `bug:` or
+  `project:`. It calls each skill itself (reading the user-run ones and
+  following them), keeps going between steps and stops only for a plan,
+  batched questions, merges, safety reviews, bench or field results and
+  releases. See [Flows](docs/flows.md).
+- **Built from real runs.** The stops and steps come from testing the
+  tracks against 28 projects' history: money and parts steps listed at the
+  plan stop, vendor rules checked before design, a release step for
+  projects that ship builds, a bet-end check instead of a silent lapse,
+  and an intake pass for many ideas at once.
+- **Automatic checkpoints** with an AI brain: at every stop and when a PR
+  opens or merges, without an offer.
+- **Retro on every run**: three lines in a runs log; a lesson seen twice
+  becomes a PR to this repo.
+- `/start` and the tracks still work by hand and point to `/flow`.
+
+To update a repo: re-run `vendor-skills` and commit.
 ## Unreleased
 
 - **`/research-to-issues`.** Researches similar products, builds a parity matrix

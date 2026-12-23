@@ -1,5 +1,8 @@
 # New application
 
+`/flow` runs this track for you and stops only where you are needed; this
+page is the steps it follows.
+
 A whole new app, tool or service from an idea, with no repo yet (or an
 empty one). Six phases. Each ends in a file, so the next phase can start in
 a **fresh session or a new project thread** from that file, not from chat.
