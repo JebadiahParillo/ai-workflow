@@ -39,8 +39,10 @@ See [Using a Claude project](docs/projects.md).
 
 ## Do the work
 
-Type `/start` (or just describe the work). It asks two questions and loads
-only the steps you need. To see a track step by step first, open its
+Type `feature:`, `bug:` or `project:` and what you want, and the
+[flow](docs/flows.md) runs the whole track, stopping only for your plan
+approval, merges, safety and bench or field checks. Or type `/start` (or
+just describe the work) to pick a track and run its steps yourself. To see a track step by step first, open its
 [walkthrough](docs/walkthroughs/README.md), or see them all at a glance in
 the [flow charts](docs/flowcharts.md).
 
@@ -56,6 +58,7 @@ the [flow charts](docs/flowcharts.md).
 
 | Skill | Use it to |
 | ----- | --------- |
+| `/flow` | Run a whole feature, bug or project from one request (`feature:`, `bug:`, `project:`) |
 | `/start` | Pick the track for new work |
 | `/setup-repo` | Set up a repo once |
 | `/new-app` | New application: the brief, then `architecture`, `repo` and `mvp` phases |
@@ -81,6 +84,8 @@ with committed skills, the project's `/code-review`).
 
 - [Walkthroughs](docs/walkthroughs/README.md): a step-by-step slideshow for
   each track, with a Present mode.
+- [Flows](docs/flows.md): one request runs the whole track, with the
+  stops, the retro and how it improves itself.
 - [Flow charts](docs/flowcharts.md): every track, `/start`'s routing, project
   threads and how skills reach a repo, one diagram each.
 - [Using a Claude project](docs/projects.md): setup, starting work from the

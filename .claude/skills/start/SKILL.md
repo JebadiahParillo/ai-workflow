@@ -5,6 +5,10 @@ description: Start any new piece of work. Picks the track (small feature, big fe
 
 # Start
 
+To run the whole track without picking each step, use `/flow` instead
+(or start the message with `feature:`, `bug:` or `project:`). `/start`
+is for running the steps yourself.
+
 1. If the user hasn't said, ask both questions in one message:
    - **What is it?** Small feature (about the size of a bug fix: one area,
      no change to how existing things work), big feature (a structural

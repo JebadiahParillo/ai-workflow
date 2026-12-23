@@ -5,6 +5,7 @@ folders; re-run the script to update them. Other skills here are yours.
 
 From ai-workflow v4.4.0 (https://github.com/JebadiahParillo/ai-workflow), MIT:
 - `bug-hunt`
+- `flow`
 - `harden`
 - `hardware`
 - `new-app`

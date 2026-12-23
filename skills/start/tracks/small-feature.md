@@ -1,5 +1,8 @@
 # Small feature
 
+`/flow` runs this track for you and stops only where you are needed; this
+page is the steps it follows.
+
 About the size of a bug fix: one area of the code, existing behaviour
 unchanged. One session, one branch, one PR. No shaping.
 

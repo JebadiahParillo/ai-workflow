@@ -58,8 +58,12 @@ those files. It doesn't copy them.
 
 ## Rules worth keeping
 
-- **Ask before checkpointing.** Claude offers a checkpoint in one line and
-  waits for your yes.
+- **When to checkpoint.** Running a step by hand, Claude offers a
+  checkpoint in one line and waits for your yes. Inside a
+  [flow](flows.md) you already asked for the whole run, so it checkpoints
+  by itself at each stop and when a PR opens or merges.
+- **Flow retros** go in the brain's runs log (ai-brain:
+  `claude/flows/runs.md`), so lessons carry across projects.
 - **Read from `main`.** Resume reads the brain's `main` branch, so set
   checkpoint PRs that touch only Claude's pages to merge on their own after
   checks pass. Otherwise the next resume won't see them.

@@ -1,5 +1,8 @@
 # Big feature
 
+`/flow` runs this track for you and stops only where you are needed; this
+page is the steps it follows.
+
 A structural change, or a new capability that changes how things work today.
 Follows Basecamp's [Shape Up](https://basecamp.com/shapeup): shape, bet,
 build, cool-down, with the budget in scopes and sessions, not weeks. Each
