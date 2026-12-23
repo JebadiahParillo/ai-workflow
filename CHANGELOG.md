@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- **`/research-to-issues`.** Researches similar products, builds a parity matrix
+  and files individual enhancement issues under one summary issue, for
+  general and niche audiences, with generic searches and no time estimates.
+
 ## v4.3.0 (2026-12-11)
 
 Plan by priority and usage instead of time, let the workflow pick models,

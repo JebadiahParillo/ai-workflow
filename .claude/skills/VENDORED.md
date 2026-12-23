@@ -8,6 +8,7 @@ From ai-workflow v4.3.0 (https://github.com/JebadiahParillo/ai-workflow), MIT:
 - `harden`
 - `hardware`
 - `new-app`
+- `research-to-issues`
 - `run-scope`
 - `setup-repo`
 - `shape`
