@@ -50,6 +50,9 @@ Say the track and the thing. One message per piece of work:
   spec and verify, then one thread per scope, then ship and retro. Each new
   thread starts from the pitch or spec, not from chat history, which keeps
   every thread small.
+- **New application:** one thread per phase, then one per MVP scope.
+- **With `/flow`,** each step's thread asks the project chat to start the
+  next one, so you don't open them yourself ([Flows](flows.md)).
 - **Parallel scopes:** one thread each. Never two threads on the same files.
 - **Builds, flashing or tools on your computer:** the thread asks to use
   your computer (folder access or Remote Control). Flashing and ordering

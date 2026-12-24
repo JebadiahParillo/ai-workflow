@@ -101,7 +101,7 @@ flowchart TD
 ## New application
 
 Six phases. Each ends in a file, and the next phase starts from that file,
-not from chat: in a **new thread**, or in the same one on the fast path.
+not from chat, in a **new thread**.
 
 ```mermaid
 flowchart TD
@@ -113,7 +113,7 @@ flowchart TD
   P3 -->|docs/architecture.md with<br/>a parts chart, ADRs, GLOSSARY.md| P4["4 Repo: /new-app repo<br/>walking skeleton, CI, staging,<br/>then /setup-repo"]
   P4 -->|skeleton deployed, check + CI green,<br/>README and flow charts| P5["5 MVP: /new-app mvp<br/>/to-spec, /to-tickets,<br/>/run-scope one scope at a time"]
   P5 -->|every MVP scope merged<br/>with evidence and its docs| P6["6 Ship: /workflow-audit, /ship,<br/>first users, /harden retro"]
-  FAST["Fast path: software only, up to 3 scopes,<br/>no rabbit holes: phases 3-5 in one thread"] -.- P3
+  FAST["Fast path: software only, up to 3 scopes,<br/>no rabbit holes: skip phase 2"] -.- P3
   P6 --> NEXT["Later work uses the small-feature,<br/>big-feature and bug tracks"]
 ```
 

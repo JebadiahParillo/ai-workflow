@@ -1,4 +1,4 @@
-# ai-workflow (v4.4)
+# ai-workflow (v5.1)
 
 A Claude Code plugin for taking work from idea to shipped, with one path for
 small features, one for big features, one for bugs, one for building a new
@@ -85,8 +85,8 @@ with committed skills, the project's `/code-review`).
 
 - [Walkthroughs](docs/walkthroughs/README.md): a step-by-step slideshow for
   each track, with a Present mode.
-- [Flows](docs/flows.md): one request runs the whole track, with the
-  stops, the retro and how it improves itself.
+- [Flows](docs/flows.md): one request runs the whole track, one thread per
+  step, with the stops, the retro and how it improves itself.
 - [Flow charts](docs/flowcharts.md): every track, `/start`'s routing, project
   threads and how skills reach a repo, one diagram each.
 - [Using a Claude project](docs/projects.md): setup, starting work from the

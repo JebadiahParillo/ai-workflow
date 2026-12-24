@@ -1,5 +1,21 @@
 # Changelog
 
+## v5.1.0 (2026-12-24)
+
+Each step of a flow runs in its own thread.
+
+- **[Handoff](skills/flow/handoff.md).** `/flow` no longer keeps a whole run
+  in one session with subagents. A step ends by writing its file, then
+  starts the next step's thread: through the project's main chat in a Claude
+  project, or with a short handoff to paste elsewhere. The page lists what
+  counts as a step. A small feature or a bug fix is still one thread.
+- **Approvals are written down.** A yes at a stop goes in the pitch or spec,
+  since the next thread can't see the chat it was given in.
+- **Fast path** for small new apps now only skips shaping. It no longer runs
+  phases 3 to 5 in one thread.
+
+To update a repo: re-run `vendor-skills` and commit.
+
 ## v5.0.0 (2026-12-23)
 
 Flows: one request runs a whole feature, bug fix or new project, the same

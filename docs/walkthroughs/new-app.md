@@ -59,7 +59,7 @@ Skills load from the repo, so it comes before the idea work.
 - Shape only if `/shape`'s rule applies: alternatives that matter, an
   unknown that could blow the budget, or someone else to agree.
 - Otherwise the brief's budget and breaker are the bet. A software-only MVP
-  of up to 3 scopes takes the **fast path**: phases 3 to 5 in one thread.
+  of up to 3 scopes takes the **fast path**: skip phase 2, straight to architecture.
 - Shaping: breadboard of the screens, rabbit holes, no-gos, and a Bet
   section in the pitch.
 
