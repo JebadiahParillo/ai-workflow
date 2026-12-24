@@ -6,7 +6,7 @@ page is the steps it follows.
 A whole new app, tool or service from an idea, with no repo yet (or an
 empty one). Six phases. Each ends in a file, so the next phase can start in
 a **fresh session or a new project thread** from that file, not from chat.
-Small MVPs may run phases back to back; see "Fast path" below.
+Small MVPs may skip a phase; see "Fast path" below.
 
 | Phase | Do | Model · effort | Ends with |
 | ----- | -- | -------------- | --------- |
@@ -38,12 +38,9 @@ Use it when the brief's MVP is **software only, one job, up to 3 scopes,
 and has no open rabbit holes**. Then:
 
 - Skip phase 2: the brief's budget and circuit breaker are the bet.
-- Run phases 3 to 5 in **one** thread or session, back to back. Each phase
-  still writes its file (`docs/architecture.md`, the skeleton PR, one PR
-  per scope), so `/workflow-audit` can check them; only the thread changes
-  are dropped.
-- Start a fresh thread anyway if the context gets long or a scope is
-  stuck.
+- Go straight from the brief to phase 3. Each phase still writes its file
+  (`docs/architecture.md`, the skeleton PR, one PR per scope) and still
+  gets its own thread, like every other step.
 
 `/new-app` and `/shape` are user-run: when a phase needs one, ask the user
 to type it in a fresh thread or session rather than running its steps here.

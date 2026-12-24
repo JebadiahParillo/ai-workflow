@@ -3,7 +3,8 @@
 Type `feature:`, `bug:` or `project:` and what you want. The
 [`flow`](../skills/flow/SKILL.md) skill runs the matching track from start
 to finish: it calls each skill itself, keeps going between steps, and
-stops only where you're needed. You never type the next skill.
+stops only where you're needed. You never type the next skill. Each step
+runs in its own thread.
 
 ```mermaid
 flowchart TD
@@ -44,6 +45,40 @@ Everything else runs: sizing, spec, tests, builds, review, docs, the PR,
 and checkpoints. Anything not reversible is a stop even if the table
 misses it.
 
+## A new thread for each step
+
+Long threads get slower and less careful, so a step ends by writing its
+file, and the next step starts in a new thread from that file
+([handoff](../skills/flow/handoff.md)).
+
+| Flow | Threads |
+| ---- | ------- |
+| Small feature, bug | One, from request to merge, unless it fills up |
+| Big feature | Shape (if needed), spec and scopes, one per scope, ship and retro |
+| New project | Brief, shape (if needed), architecture, skeleton, MVP spec and scopes, one per scope, ship and retro |
+
+```mermaid
+flowchart LR
+  T1["Thread: one step"] --> F["Writes its file or PR,<br/>with any yes you gave"]
+  F --> ST(["Its stop, if it has one"])
+  ST --> CP["Checkpoint"]
+  CP --> Q{"In a Claude project?"}
+  Q -- yes --> C["The project's main chat<br/>starts the next thread"]
+  Q -- no --> L["You paste the handoff<br/>into a new session"]
+  C --> T2["New thread: next step,<br/>starting from the file"]
+  L --> T2
+```
+
+Inside a step, [two rules](../skills/flow/context.md) keep the thread
+small. Bulk work (reading many files, test logs, builds) goes to subagents
+that return short answers. And at 150,000 tokens in context, the step
+writes down where it stands and continues in a new thread. The limit is a
+fixed number, not a share of the window, because quality drops at about
+the same size however big the window is.
+
+In a Claude project you do nothing between threads. In the CLI or a single
+session, the step ends with a short handoff to paste into a new one.
+
 ## Many items at once
 
 A research report with fifty ideas, or a pile of field reports, goes
@@ -62,7 +97,7 @@ With an [AI brain](ai-brain.md), the log is `claude/flows/runs.md` and
 each stop and PR checkpoints the project by itself. Without one, the log
 is `docs/flow-runs.md` in the repo.
 
-## When a session ends mid-flow
+## When a session ends mid-step
 
 Waiting on a merge with nothing to wake the session: it checkpoints and
 leaves one line to send later, `/flow resume <project>`, which picks up at

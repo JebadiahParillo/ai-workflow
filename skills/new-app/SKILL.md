@@ -47,5 +47,4 @@ page.
 Next: check `/shape`'s "Shape only if" rule against the brief. If any
 rule applies, `/shape` the MVP in a fresh thread from `docs/brief.md`.
 If none does, write "Shaping skipped: <reason>" in the brief and go to
-`/new-app architecture`; if the track's fast path fits, say so and run
-phases 3 to 5 in this thread.
+`/new-app architecture` in a fresh thread.

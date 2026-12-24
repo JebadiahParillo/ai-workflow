@@ -5,10 +5,11 @@ description: Run a whole feature, bug fix or new project from one request, start
 
 # Flow
 
-One request in, the whole track run for you. The person says what kind of
-work it is and what they want; you run every step of the track in order,
-call the skills yourself, and stop only at the stops listed below. They
-never have to type the next skill.
+One request in, the whole track run for you, one thread per step. The
+person says what kind of work it is and what they want. Each thread runs
+one step, calls the skills itself, then starts the next step's thread
+(`${CLAUDE_SKILL_DIR}/handoff.md`). The flow stops only at the stops listed
+below, and the person never has to type the next skill.
 
 ## 1. Which flow
 
@@ -49,17 +50,20 @@ part, a PCB, firmware, a machine)? Also read `${CLAUDE_SKILL_DIR}/../hardware/SK
   be called as a tool: read their `SKILL.md` (next to this skill's folder)
   and follow it here. Each step still writes its file (pitch, spec, PR), so
   the next step and `/workflow-audit` can see it.
-- **Fresh context without a fresh thread.** Where a track says "fresh
-  session", hand the step to a subagent with the files it needs, on the
-  model the track names (Sonnet builds, Haiku checks). Keep the plan and
-  the stops in this session.
-- **Keep going between stops.** Don't ask "shall I continue?". Small
-  choices are yours: pick the safer one and say which in the PR.
+- **A new thread per step.** Read `${CLAUDE_SKILL_DIR}/handoff.md` before
+  the first step: it lists what counts as a step and how one thread starts
+  the next. Never run the next step in this thread, and don't use a
+  subagent in place of a new thread.
+- **Keep the thread small.** Read `${CLAUDE_SKILL_DIR}/context.md` too:
+  bulk reading, test logs and builds go to subagents that return short
+  answers, and a step that fills the thread continues in a new one.
+- **Keep going between stops.** Don't ask "shall I continue?"; hand over
+  to the next thread. Small choices are yours: pick the safer one and say which in the PR.
 - **Escalate by the track's rules**: a small feature that outgrows one
   area becomes big; a bug that is too big becomes a feature.
 - **Watch the PR.** Where the session gets PR events (CI, reviews, merge),
   subscribe and carry on when they arrive: fix CI and review comments,
-  then continue after the merge. Otherwise end with the restart line (5).
+  then hand over after the merge. Otherwise end with the restart line (5).
 
 ## 4. Stops
 
@@ -79,17 +83,18 @@ data) is a stop even if the table misses it. At every stop: checkpoint
 first (if a brain tracks the project), then ask once, in one message, with
 your suggested answer.
 
-## 5. Ending a session mid-flow
+## 5. Ending a session mid-step
 
-If the session has to end before the flow does (waiting on a merge with no
-PR events, context too long), checkpoint and end with one line the person
+Between steps, hand over (`${CLAUDE_SKILL_DIR}/handoff.md`). If the session
+has to end inside a step (waiting on a merge with no PR events), checkpoint and end with one line the person
 can send to carry on, such as `/flow resume plc-diff`. `/flow resume
 <project>` reads the brain's State page (or the open PR and tracker item
-without one) and picks up at the next step.
+without one), picks up at the next step and runs that step only.
 
 ## 6. Checkpoints and retro
 
 - **Checkpoint by itself** (no offer) when a brain tracks the project: at
   each stop, when a PR opens and when it merges.
-- **Retro after every run**, whatever the outcome: `${CLAUDE_SKILL_DIR}/retro.md`.
+- **Retro after every run**, in the last step's thread, whatever the
+  outcome: `${CLAUDE_SKILL_DIR}/retro.md`.
   This is how the flows improve; don't skip it on short runs.

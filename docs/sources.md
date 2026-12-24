@@ -37,6 +37,14 @@ dated section here each month.
 | Cloud sessions don't load plugins from your machine or from the repo's `.claude/settings.json` (`extraKnownMarketplaces` needs the trust dialog) | [Plugin loading](https://code.claude.com/docs/en/plugins/loading), [Install plugins](https://code.claude.com/docs/en/discover-plugins) |
 | Short descriptions; `disable-model-invocation` keeps a skill's description out of context; supporting files load on demand | [Skills reference](https://code.claude.com/docs/en/skills) |
 
+## v5.1 (checked 2026-12-24)
+
+| Change | Source |
+| ------ | ------ |
+| A fixed context limit, not a share of the window: decline "commonly begins around 125K-150K tokens" on frontier models (debated), and doesn't track the window's size. We start at 150K | [AI Hero, Smart zone](https://www.aihero.dev/ai-coding-dictionary/smart-zone) |
+| `/context` shows the person what fills the window; local transcript files are internal and change between versions, so skills don't parse them | [Commands](https://code.claude.com/docs/en/commands), [Manage sessions](https://code.claude.com/docs/en/sessions) |
+| A cloud session can read its own context size from its events; one project thread began at about 77K tokens and passed 170K on a docs-only change | Measured in an ai-brain project thread, 2026-12-24 |
+
 ## v4.3 (checked 2026-12-11)
 
 | Change | Source |
