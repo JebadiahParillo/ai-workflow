@@ -2,7 +2,8 @@
 
 Something is broken, or the cause is unknown. Follows
 `${CLAUDE_SKILL_DIR}/../bug-hunt/SKILL.md`; this page adds what runs
-around it. One fix is one thread, from report to merge.
+around it. One fix is one thread, from report to
+merge, unless it fills up (`${CLAUDE_SKILL_DIR}/context.md`).
 
 1. **Read and triage** (bug-hunt steps 1 and 2). Say which: urgent,
    normal, too big or needs info.

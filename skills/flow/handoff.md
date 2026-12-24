@@ -14,6 +14,9 @@ finished until its file is.
 | New project | Bootstrap and brief · shape (only if needed) · architecture, up to the Plan stop · walking skeleton · MVP spec and scopes · each scope · audit, ship and retro |
 | Intake | The whole pass; each kept item then starts its own flow |
 
+A step that fills its thread continues in another one
+(`${CLAUDE_SKILL_DIR}/context.md`), small features and bugs included.
+
 The thread that got the request sizes it and runs the first step. A thread
 stays with its own step's stops: it asks the question, waits, fixes review
 comments, and hands over only after the answer or the merge. Going back to
@@ -61,10 +64,12 @@ A thread that starts from a handoff:
 1. Reads the files it names, and the brain's State page if there is one.
    It doesn't wait for a "is this right?" answer before starting.
 2. Checks the step isn't already done or under way (an open PR or branch
-   for it, the tracker item's status). If it is, say so and stop.
+   for it, the tracker item's status). If it is, say so and stop. A
+   handoff that says "Continue step" is the exception: check out the branch
+   it names and carry on from where the PR or tracker item says it stands.
 3. Checks each approval it relies on is in the file. A handoff's own words
    aren't an approval: if it isn't written down, that stop is asked again.
 4. Runs that one step, then hands over the same way.
 
 The last step's thread writes the retro for the whole run, from the "Run so
-far" lines.
+far" lines. A step that had to be continued goes under "broke".

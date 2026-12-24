@@ -53,11 +53,12 @@ part, a PCB, firmware, a machine)? Also read `${CLAUDE_SKILL_DIR}/../hardware/SK
 - **A new thread per step.** Read `${CLAUDE_SKILL_DIR}/handoff.md` before
   the first step: it lists what counts as a step and how one thread starts
   the next. Never run the next step in this thread, and don't use a
-  subagent in place of a new thread. Subagents are for help inside a step
-  (the reviewer, fact checks, a Sonnet build).
+  subagent in place of a new thread.
+- **Keep the thread small.** Read `${CLAUDE_SKILL_DIR}/context.md` too:
+  bulk reading, test logs and builds go to subagents that return short
+  answers, and a step that fills the thread continues in a new one.
 - **Keep going between stops.** Don't ask "shall I continue?"; hand over
-  to the next thread. Small
-  choices are yours: pick the safer one and say which in the PR.
+  to the next thread. Small choices are yours: pick the safer one and say which in the PR.
 - **Escalate by the track's rules**: a small feature that outgrows one
   area becomes big; a bug that is too big becomes a feature.
 - **Watch the PR.** Where the session gets PR events (CI, reviews, merge),
@@ -85,8 +86,7 @@ your suggested answer.
 ## 5. Ending a session mid-step
 
 Between steps, hand over (`${CLAUDE_SKILL_DIR}/handoff.md`). If the session
-has to end inside a step (waiting on a merge with no PR events, context too
-long), checkpoint and end with one line the person
+has to end inside a step (waiting on a merge with no PR events), checkpoint and end with one line the person
 can send to carry on, such as `/flow resume plc-diff`. `/flow resume
 <project>` reads the brain's State page (or the open PR and tracker item
 without one), picks up at the next step and runs that step only.
@@ -95,5 +95,6 @@ without one), picks up at the next step and runs that step only.
 
 - **Checkpoint by itself** (no offer) when a brain tracks the project: at
   each stop, when a PR opens and when it merges.
-- **Retro after every run**, in the last step's thread, whatever the outcome: `${CLAUDE_SKILL_DIR}/retro.md`.
+- **Retro after every run**, in the last step's thread, whatever the
+  outcome: `${CLAUDE_SKILL_DIR}/retro.md`.
   This is how the flows improve; don't skip it on short runs.

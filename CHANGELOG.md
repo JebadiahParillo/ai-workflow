@@ -9,6 +9,10 @@ Each step of a flow runs in its own thread.
   starts the next step's thread: through the project's main chat in a Claude
   project, or with a short handoff to paste elsewhere. The page lists what
   counts as a step. A small feature or a bug fix is still one thread.
+- **[Small threads](skills/flow/context.md).** Bulk reading, test logs and
+  builds go to subagents that return short answers. At 150,000 tokens in
+  context, a step writes down where it stands and continues in a new
+  thread, small features and bugs included.
 - **Approvals are written down.** A yes at a stop goes in the pitch or spec,
   since the next thread can't see the chat it was given in.
 - **Fast path** for small new apps now only skips shaping. It no longer runs

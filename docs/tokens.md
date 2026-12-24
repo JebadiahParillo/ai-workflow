@@ -12,8 +12,10 @@ The workflow is built so most tokens go to the work, not to instructions.
   nothing until you type them.
 - **Detail loads on demand.** `/start` reads one track page, `/hardware` one
   page per kind, `/shape` and `/new-app` one page per mode. The rest stays on disk.
-- **No subagents by default.** Only `/verify-reality` and `/workflow-update`
-  use one, for fetching pages, and it returns a table, not page dumps.
+- **Subagents only for bulk.** `/verify-reality` and `/workflow-update` use
+  one for fetching pages, and `/flow` uses them for long reads, test logs
+  and builds. They return a short answer, not dumps
+  ([rules](../skills/flow/context.md)).
 
 ## Habits
 

@@ -53,7 +53,7 @@ file, and the next step starts in a new thread from that file
 
 | Flow | Threads |
 | ---- | ------- |
-| Small feature, bug | One, from request to merge |
+| Small feature, bug | One, from request to merge, unless it fills up |
 | Big feature | Shape (if needed), spec and scopes, one per scope, ship and retro |
 | New project | Brief, shape (if needed), architecture, skeleton, MVP spec and scopes, one per scope, ship and retro |
 
@@ -68,6 +68,13 @@ flowchart LR
   C --> T2["New thread: next step,<br/>starting from the file"]
   L --> T2
 ```
+
+Inside a step, [two rules](../skills/flow/context.md) keep the thread
+small. Bulk work (reading many files, test logs, builds) goes to subagents
+that return short answers. And at 150,000 tokens in context, the step
+writes down where it stands and continues in a new thread. The limit is a
+fixed number, not a share of the window, because quality drops at about
+the same size however big the window is.
 
 In a Claude project you do nothing between threads. In the CLI or a single
 session, the step ends with a short handoff to paste into a new one.
